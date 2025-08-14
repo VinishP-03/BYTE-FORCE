@@ -1,0 +1,3529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features - StudyMate</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* W3Schools inspired color scheme */
+            --primary-color: #04AA6D;
+            --primary-dark: #059862;
+            --secondary-color: #FFC107;
+            --accent-color: #2196F3;
+            --success-color: #4CAF50;
+            --warning-color: #FF9800;
+            --error-color: #f44336;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f1f1f1;
+            --bg-tertiary: #e7e9eb;
+            --text-primary: #000000;
+            --text-secondary: #757575;
+            --border-color: #cccccc;
+            --border-radius: 4px;
+            --shadow: 0 2px 4px rgba(0,0,0,0.1);
+            --transition: all 0.2s ease;
+            --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            padding-top: 50px;
+            line-height: 1.5;
+        }
+
+        /* W3Schools style Navigation */
+        .navbar {
+            background: var(--primary-color);
+            padding: 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.16);
+            height: 50px;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            height: 50px;
+        }
+
+        .nav-logo {
+            background: var(--primary-dark);
+            color: white;
+            padding: 8px 16px;
+            font-size: 18px;
+            font-weight: normal;
+            text-decoration: none;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            box-sizing: border-box;
+        }
+
+        .nav-logo:hover {
+            background: #059862;
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            height: 50px;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            height: 50px;
+            box-sizing: border-box;
+            transition: background-color 0.3s;
+            font-size: 15px;
+        }
+
+        .nav-link:hover {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-link.active {
+            background: var(--primary-dark);
+        }
+
+        .nav-dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--bg-primary);
+            min-width: 200px;
+            box-shadow: var(--shadow);
+            border-radius: 10px;
+            z-index: 1000;
+            padding: 0.5rem 0;
+            border: 1px solid #ddd;
+        }
+
+        .nav-dropdown:hover .dropdown-content {
+            display: block;
+            animation: fadeInDown 0.3s ease;
+        }
+
+        .dropdown-content a {
+            color: var(--text-primary);
+            padding: 0.75rem 1rem;
+            text-decoration: none;
+            display: block;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .dropdown-content a:hover {
+            background: var(--bg-secondary);
+            color: var(--primary-color);
+            transform: translateX(5px);
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Features Grid */
+        .features-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Improved section spacing and alignment */
+        .feature-section {
+            margin-bottom: 4rem;
+            padding: 2rem;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--bg-secondary);
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Grid layouts for better organization */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .feature-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Better button styling */
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--accent-color);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .feature-badge.new {
+            background: var(--success-color);
+        }
+
+        .btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Modal Styles */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            max-width: 800px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--bg-secondary);
+        }
+
+        .modal-header h2 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+            padding: 0.5rem;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .close-btn:hover {
+            background: var(--bg-secondary);
+            color: var(--primary-color);
+        }
+
+        /* Upload Area */
+        .upload-area {
+            border: 3px dashed var(--primary-color);
+            border-radius: var(--border-radius);
+            padding: 3rem 2rem;
+            text-align: center;
+            background: rgba(255, 107, 53, 0.05);
+            transition: var(--transition);
+            cursor: pointer;
+            margin-bottom: 2rem;
+        }
+
+        .upload-area:hover,
+        .upload-area.dragover {
+            background: rgba(255, 107, 53, 0.1);
+            border-color: var(--primary-dark);
+        }
+
+        .upload-area i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .upload-area h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .upload-area p {
+            color: var(--text-secondary);
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--bg-secondary);
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+        }
+
+        /* Chat Interface */
+        .chat-container {
+            background: var(--bg-secondary);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            margin-top: 2rem;
+        }
+
+        .chat-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 1rem;
+            font-weight: 600;
+        }
+
+        .chat-messages {
+            height: 300px;
+            overflow-y: auto;
+            padding: 1rem;
+            background: white;
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .message.user {
+            flex-direction: row-reverse;
+        }
+
+        .message-content {
+            background: var(--bg-secondary);
+            padding: 1rem;
+            border-radius: 18px;
+            max-width: 80%;
+            line-height: 1.5;
+        }
+
+        .message.user .message-content {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .chat-input {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            background: white;
+            border-top: 1px solid var(--bg-secondary);
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 2px solid var(--bg-secondary);
+            border-radius: 25px;
+            font-size: 1rem;
+        }
+
+        .chat-input button {
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Voice Assistant Styles */
+        .voice-assistant {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+
+        .voice-btn {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(4, 170, 109, 0.3);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .voice-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(4, 170, 109, 0.4);
+        }
+
+        .voice-btn.listening {
+            background: linear-gradient(135deg, var(--error-color), #ff5722);
+            animation: pulse 1.5s infinite;
+        }
+
+        .voice-btn.speaking {
+            background: linear-gradient(135deg, var(--secondary-color), #ff9800);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .voice-chat {
+            position: fixed;
+            bottom: 120px;
+            right: 30px;
+            width: 350px;
+            max-height: 500px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: none;
+            flex-direction: column;
+            z-index: 999;
+        }
+
+        .voice-chat.active {
+            display: flex;
+        }
+
+        .voice-chat-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 15px 15px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .voice-chat-header h3 {
+            margin: 0;
+            font-size: 1.1rem;
+        }
+
+        .close-chat {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .voice-chat-body {
+            padding: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .voice-status {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        .voice-message {
+            margin-bottom: 15px;
+            padding: 10px 15px;
+            border-radius: 10px;
+            max-width: 80%;
+        }
+
+        .voice-message.user {
+            background: var(--primary-color);
+            color: white;
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .voice-message.ai {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        .voice-controls {
+            padding: 15px 20px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .voice-control-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-listen {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-listen:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-listen.active {
+            background: var(--error-color);
+            animation: pulse 1s infinite;
+        }
+
+        .btn-stop {
+            background: var(--text-secondary);
+            color: white;
+        }
+
+        .btn-stop:hover {
+            background: #5a5a5a;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                width: 95%;
+                padding: 1.5rem;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- W3Schools style Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-logo">
+                <i class="fas fa-graduation-cap"></i> StudyMate
+            </a>
+            <ul class="nav-menu">
+                <li><a href="/" class="nav-link">Home</a></li>
+                <li><a href="features.html" class="nav-link active">Features</a></li>
+                <li><a href="user-profile.html" class="nav-link">Profile</a></li>
+                <li><a href="community.html" class="nav-link">Community</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div style="margin-left: auto; display: flex; align-items: center; gap: 10px;">
+                <a href="login.html" class="nav-link" style="border: 1px solid rgba(255,255,255,0.3); border-radius: 4px; padding: 8px 16px;">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </a>
+                <a href="signup.html" class="nav-link" style="background: var(--secondary-color); color: black; border-radius: 4px; font-weight: 600; padding: 8px 16px;">
+                    <i class="fas fa-user-plus"></i> Sign Up Free
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Features Container -->
+    <div class="features-container">
+        <div class="page-header">
+            <h1>Powerful Learning Features</h1>
+            <p>Explore our comprehensive suite of AI-powered tools designed to revolutionize your study experience</p>
+        </div>
+
+        <div class="features-grid">
+            <!-- PDF Analyzer -->
+            <div class="feature-card" onclick="openFeature('pdf-analyzer')">
+                <div class="feature-icon">
+                    <i class="fas fa-file-pdf"></i>
+                </div>
+                <h3>PDF Analyzer</h3>
+                <p>Upload your study materials and get instant AI-powered analysis with smart summaries, key insights, and personalized Q&A</p>
+                <div class="feature-badge">Most Popular</div>
+                <button class="btn">
+                    <i class="fas fa-upload"></i> Upload PDF
+                </button>
+            </div>
+
+            <!-- Smart MCQ -->
+            <div class="feature-card" onclick="openFeature('smart-mcq')">
+                <div class="feature-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3>Smart MCQs</h3>
+                <p>Generate intelligent multiple-choice questions from your uploaded PDFs and test your knowledge with instant scoring</p>
+                <button class="btn">
+                    <i class="fas fa-magic"></i> Generate MCQs
+                </button>
+            </div>
+
+            <!-- Study Planner -->
+            <div class="feature-card" onclick="openFeature('todo-planner')">
+                <div class="feature-icon">
+                    <i class="fas fa-tasks"></i>
+                </div>
+                <h3>Study Planner</h3>
+                <p>Organize your study schedule with AI-powered task management, goal tracking, and progress monitoring</p>
+                <button class="btn">
+                    <i class="fas fa-calendar"></i> Plan Studies
+                </button>
+            </div>
+
+            <!-- Flowchart/Mind Map -->
+            <div class="feature-card" onclick="openModal('flowchartModal')">
+                <div class="feature-icon">
+                    <i class="fas fa-project-diagram"></i>
+                </div>
+                <h3>Visual Learning</h3>
+                <p>Generate flowcharts and mind maps from your PDF content using advanced AI analysis</p>
+                <div class="feature-badge new">AI-Powered</div>
+                <button class="btn">
+                    <i class="fas fa-sitemap"></i> Create Visuals
+                </button>
+            </div>
+
+            <!-- Learning Games -->
+            <div class="feature-card" onclick="openFeature('learning-games')">
+                <div class="feature-icon">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+                <h3>Learning Games</h3>
+                <p>Play interactive educational games generated from your uploaded content for engaging and fun learning</p>
+                <div class="feature-badge new">New</div>
+                <button class="btn">
+                    <i class="fas fa-play"></i> Play Games
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PDF Analyzer Modal -->
+    <div id="pdfAnalyzerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-file-pdf"></i> PDF Analyzer</h2>
+                <button class="close-btn" onclick="closeModal('pdfAnalyzerModal')">&times;</button>
+            </div>
+
+            <div class="upload-area" id="pdfUploadArea" onclick="document.getElementById('pdfInput').click()">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <h3>Upload Your Study Materials</h3>
+                <p>Click here or drag and drop PDF files for AI analysis</p>
+                <input type="file" id="pdfInput" multiple accept=".pdf" style="display: none;" onchange="handlePDFUpload(event)">
+            </div>
+
+            <div id="pdfAnalysis" class="hidden">
+                <h3>📊 PDF Analysis Results</h3>
+                <div id="analysisResults"></div>
+
+                <div class="chat-container">
+                    <div class="chat-header">
+                        <i class="fas fa-robot"></i> Ask questions about your PDF
+                    </div>
+                    <div class="chat-messages" id="pdfChatMessages">
+                        <div class="message">
+                            <div class="message-content">
+                                Hello! I've analyzed your PDF. You can now ask me any questions about the content. I'll also suggest relevant YouTube videos!
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" id="pdfQuestionInput" placeholder="Ask any question about your PDF..." onkeypress="handlePDFQuestionKeyPress(event)">
+                        <button class="btn" onclick="askPDFQuestion()">
+                            <i class="fas fa-paper-plane"></i> Ask
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Smart MCQ Modal -->
+    <div id="smartMCQModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-brain"></i> Smart MCQ Generator</h2>
+                <button class="close-btn" onclick="closeModal('smartMCQModal')">&times;</button>
+            </div>
+
+            <div id="mcqUploadSection">
+                <p style="text-align: center; color: var(--text-secondary); margin-bottom: 2rem;">
+                    MCQs will be generated from your previously uploaded PDF. If you haven't uploaded a PDF yet, please use the PDF Analyzer first.
+                </p>
+
+                <div class="form-group">
+                    <label>Number of Questions:</label>
+                    <select id="mcqQuestionCount">
+                        <option value="5">5 Questions</option>
+                        <option value="10" selected>10 Questions</option>
+                        <option value="15">15 Questions</option>
+                        <option value="20">20 Questions</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Difficulty Level:</label>
+                    <select id="mcqDifficulty">
+                        <option value="easy">Easy</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </div>
+
+                <button class="btn" onclick="generateMCQFromPDF()" style="width: 100%;">
+                    <i class="fas fa-magic"></i> Generate MCQs from PDF
+                </button>
+            </div>
+
+            <div id="mcqQuestions" class="hidden">
+                <h3>📝 Generated Questions</h3>
+                <div id="questionsContainer"></div>
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="btn" onclick="startMCQQuiz()">
+                        <i class="fas fa-play"></i> Start Quiz
+                    </button>
+                </div>
+            </div>
+
+            <div id="mcqResults" class="hidden">
+                <h3>🎉 Quiz Results</h3>
+                <div id="resultsContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Study Planner Modal -->
+    <div id="todoPlannerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-tasks"></i> Study Planner</h2>
+                <button class="close-btn" onclick="closeModal('todoPlannerModal')">&times;</button>
+            </div>
+
+            <div class="form-group">
+                <label>Task Title:</label>
+                <input type="text" id="taskTitle" placeholder="Enter your study task...">
+            </div>
+
+            <div class="form-group">
+                <label>Description:</label>
+                <textarea id="taskDescription" placeholder="Describe your task..." rows="3"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Category:</label>
+                <select id="taskCategory">
+                    <option value="study">Study Session</option>
+                    <option value="assignment">Assignment</option>
+                    <option value="exam">Exam Preparation</option>
+                    <option value="project">Project Work</option>
+                    <option value="revision">Revision</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Priority:</label>
+                <select id="taskPriority">
+                    <option value="low">Low</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="high">High</option>
+                    <option value="urgent">Urgent</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Due Date:</label>
+                <input type="datetime-local" id="taskDueDate">
+            </div>
+
+            <button class="btn" onclick="addStudyTask()" style="width: 100%;">
+                <i class="fas fa-plus"></i> Add Task
+            </button>
+
+            <div id="tasksList" style="margin-top: 2rem;">
+                <h3>📋 Your Study Tasks</h3>
+                <div id="tasksContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Flowchart/Mind Map Modal -->
+    <div id="flowchartModal" class="modal">
+        <div class="modal-content" style="max-width: 1200px; width: 95%;">
+            <div class="modal-header">
+                <h2><i class="fas fa-project-diagram"></i> Visual Learning</h2>
+                <button class="close-btn" onclick="closeModal('flowchartModal')">&times;</button>
+            </div>
+
+            <div class="flowchart-controls" style="background: var(--bg-secondary); padding: 2rem; border-radius: 15px; margin-bottom: 2rem;">
+                <!-- PDF Selection -->
+                <div class="pdf-selection" style="margin-bottom: 2rem;">
+                    <h3 style="color: var(--text-primary); margin-bottom: 1rem;">📄 Select PDF for Analysis</h3>
+                    <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                        <select id="pdfSelector" style="flex: 1; min-width: 200px; padding: 0.75rem; border: 2px solid #ddd; border-radius: 10px; background: white; color: var(--text-primary);">
+                            <option value="">Choose a PDF...</option>
+                        </select>
+                        <button onclick="refreshPDFList()" style="padding: 0.75rem 1rem; background: var(--secondary-color); color: white; border: none; border-radius: 8px; cursor: pointer;">
+                            <i class="fas fa-refresh"></i> Refresh
+                        </button>
+                    </div>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">
+                        <i class="fas fa-lightbulb"></i> Tip: Upload PDFs in the PDF Analyzer section first
+                    </p>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+                    <button onclick="generateFlowchart('flowchart')" class="flowchart-btn" style="padding: 2rem; background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none; border-radius: 15px; cursor: pointer; transition: var(--transition); display: flex; flex-direction: column; align-items: center; gap: 1rem;">
+                        <i class="fas fa-sitemap" style="font-size: 3rem;"></i>
+                        <div>
+                            <h3 style="margin: 0; font-size: 1.3rem;">Generate Flowchart</h3>
+                            <p style="margin: 0.5rem 0 0 0; opacity: 0.9;">Create process flow diagrams</p>
+                        </div>
+                    </button>
+
+                    <button onclick="generateFlowchart('mindmap')" class="flowchart-btn" style="padding: 2rem; background: linear-gradient(135deg, #f093fb, #f5576c); color: white; border: none; border-radius: 15px; cursor: pointer; transition: var(--transition); display: flex; flex-direction: column; align-items: center; gap: 1rem;">
+                        <i class="fas fa-brain" style="font-size: 3rem;"></i>
+                        <div>
+                            <h3 style="margin: 0; font-size: 1.3rem;">Generate Mind Map</h3>
+                            <p style="margin: 0.5rem 0 0 0; opacity: 0.9;">Create concept relationship maps</p>
+                        </div>
+                    </button>
+                </div>
+
+                <div class="flowchart-info" style="text-align: center; color: var(--text-secondary);">
+                    <p><i class="fas fa-info-circle"></i> Select a PDF above to generate visual representations of the content</p>
+                </div>
+            </div>
+
+            <div class="flowchart-display" id="flowchartDisplay" style="display: none;">
+                <div class="flowchart-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                    <h3 id="flowchartTitle" style="color: var(--text-primary); margin: 0;">Generated Visualization</h3>
+                    <div class="flowchart-actions" style="display: flex; gap: 1rem;">
+                        <button onclick="downloadFlowchart()" class="btn-outline" style="padding: 0.75rem 1.5rem;">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                        <button onclick="shareFlowchart()" class="btn-outline" style="padding: 0.75rem 1.5rem;">
+                            <i class="fas fa-share"></i> Share
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flowchart-container" id="flowchartContainer" style="background: white; border-radius: 15px; padding: 2rem; min-height: 500px; border: 2px solid #e9ecef; position: relative; overflow: auto;">
+                    <!-- Flowchart will be rendered here -->
+                </div>
+
+                <div class="flowchart-metadata" id="flowchartMetadata" style="margin-top: 1rem; padding: 1rem; background: var(--bg-secondary); border-radius: 10px; font-size: 0.9rem; color: var(--text-secondary);">
+                    <!-- Metadata will be displayed here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Learning Games Modal -->
+    <div id="learningGamesModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-gamepad"></i> Learning Games</h2>
+                <button class="close-btn" onclick="closeModal('learningGamesModal')">&times;</button>
+            </div>
+
+            <div id="gamesMenu">
+                <p style="text-align: center; color: var(--text-secondary); margin-bottom: 2rem;">
+                    Choose a game to play based on your uploaded PDF content!
+                </p>
+
+                <div class="features-grid">
+                    <div class="feature-card" onclick="startGame('word-match')">
+                        <div class="feature-icon" style="width: 60px; height: 60px; font-size: 1.5rem;">
+                            <i class="fas fa-puzzle-piece"></i>
+                        </div>
+                        <h3>Word Match</h3>
+                        <p>Match key terms with their definitions from your PDF</p>
+                    </div>
+
+                    <div class="feature-card" onclick="startGame('quick-quiz')">
+                        <div class="feature-icon" style="width: 60px; height: 60px; font-size: 1.5rem;">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>Quick Quiz</h3>
+                        <p>Fast-paced quiz game with questions from your content</p>
+                    </div>
+
+                    <div class="feature-card" onclick="startGame('memory-cards')">
+                        <div class="feature-icon" style="width: 60px; height: 60px; font-size: 1.5rem;">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3>Memory Cards</h3>
+                        <p>Flip cards to match concepts from your study material</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="gameArea" class="hidden">
+                <div id="gameContent"></div>
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="btn" onclick="backToGamesMenu()">
+                        <i class="fas fa-arrow-left"></i> Back to Games
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Chatbot -->
+    <div class="chatbot-container" style="position: fixed; bottom: 20px; right: 20px; z-index: 1500;">
+        <div class="chatbot-toggle" onclick="toggleChatbot()" style="width: 60px; height: 60px; background: var(--primary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; cursor: pointer; box-shadow: var(--shadow); transition: var(--transition);">
+            <i class="fas fa-comments"></i>
+        </div>
+        <div class="chatbot-window hidden" id="chatbotWindow" style="position: absolute; bottom: 80px; right: 0; width: 350px; height: 400px; background: white; border-radius: var(--border-radius); box-shadow: var(--shadow); overflow: hidden;">
+            <div class="chatbot-header" style="background: var(--primary-color); color: white; padding: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                <h4>StudyMate Assistant</h4>
+                <button onclick="toggleChatbot()" style="background: none; border: none; color: white; cursor: pointer;"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="chatbot-messages" id="chatbotMessages" style="height: 280px; overflow-y: auto; padding: 1rem;">
+                <div class="message">
+                    <div class="message-content">
+                        Hi! I'm your StudyMate assistant. How can I help you today?
+                    </div>
+                </div>
+            </div>
+            <div class="chatbot-input" style="padding: 1rem; border-top: 1px solid var(--bg-secondary); display: flex; gap: 0.5rem;">
+                <input type="text" id="chatbotInput" placeholder="Ask me anything..." onkeypress="handleChatbotKeyPress(event)" style="flex: 1; padding: 0.5rem; border: 1px solid var(--bg-secondary); border-radius: 20px;">
+                <button onclick="sendChatbotMessage()" style="background: var(--primary-color); color: white; border: none; padding: 0.5rem 1rem; border-radius: 20px; cursor: pointer;"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ChatGPT-Style AI Assistant -->
+    <div id="chatbotWidget" style="position: fixed; bottom: 20px; right: 20px; z-index: 1000;">
+        <div id="chatbotButton" onclick="openChatGPTModal()" style="width: 70px; height: 70px; background: linear-gradient(135deg, #10a37f, #0d8f6b); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 8px 32px rgba(16, 163, 127, 0.3); transition: all 0.3s ease; color: white; font-size: 1.8rem; border: 3px solid rgba(255,255,255,0.2);">
+            <i class="fas fa-brain"></i>
+        </div>
+    </div>
+
+    <!-- ChatGPT Modal -->
+    <div id="chatGPTModal" class="hidden" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 2000; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(5px);">
+        <div style="width: 90%; max-width: 900px; height: 85%; background: #343541; border-radius: 12px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.5);">
+            <div style="background: #202123; color: white; padding: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #444654;">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #10a37f, #0d8f6b); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div>
+                        <h3 style="margin: 0; font-size: 1.3rem; font-weight: 600;">StudyMate AI Assistant</h3>
+                        <p style="margin: 0; font-size: 0.9rem; opacity: 0.7;">Your Learning Companion</p>
+                    </div>
+                </div>
+                <button onclick="closeChatGPTModal()" style="background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; padding: 0.5rem; border-radius: 6px; transition: all 0.3s ease;">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="chatGPTMessages" style="flex: 1; overflow-y: auto; padding: 0; background: #343541;">
+                <div style="padding: 2rem; text-align: center; color: #8e8ea0;">
+                    <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #10a37f, #0d8f6b); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 2rem; color: white;">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h2 style="color: white; margin-bottom: 1rem;">Welcome to StudyMate AI</h2>
+                    <p style="max-width: 500px; margin: 0 auto; line-height: 1.6;">I'm your intelligent study companion. I can help you analyze PDFs, create quizzes, explain concepts, and guide you through your learning journey. How can I help you today?</p>
+                </div>
+            </div>
+            <div style="background: #40414f; padding: 1.5rem 2rem; border-top: 1px solid #444654;">
+                <div style="display: flex; align-items: end; gap: 1rem; max-width: 800px; margin: 0 auto;">
+                    <div style="flex: 1; position: relative;">
+                        <textarea id="chatGPTInput" placeholder="Ask me about StudyMate features..." style="width: 100%; min-height: 50px; max-height: 120px; padding: 1rem 3rem 1rem 1rem; background: #40414f; border: 1px solid #565869; border-radius: 12px; color: white; font-size: 1rem; font-family: inherit; resize: none; outline: none;" onkeydown="handleChatKeydown(event)" oninput="adjustTextareaHeight(this)"></textarea>
+                        <button id="sendButton" onclick="sendChatGPTMessage()" disabled style="position: absolute; right: 8px; bottom: 8px; width: 35px; height: 35px; background: #565869; border: none; border-radius: 6px; color: white; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-paper-plane" style="font-size: 0.9rem;"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <script>
+        // Global variables
+        let uploadedPDFContent = null;
+        let currentMCQs = [];
+        let currentTasks = [];
+        let userScore = 0;
+
+        // Modal functions
+        function openFeature(featureType) {
+            // Check if user is logged in
+            const user = localStorage.getItem('studymate_user');
+            if (!user) {
+                showLoginPrompt();
+                return;
+            }
+
+            switch(featureType) {
+                case 'pdf-analyzer':
+                    openModal('pdfAnalyzerModal');
+                    break;
+                case 'smart-mcq':
+                    openModal('smartMCQModal');
+                    break;
+                case 'todo-planner':
+                    openModal('todoPlannerModal');
+                    loadTasks();
+                    break;
+                case 'learning-games':
+                    openModal('learningGamesModal');
+                    break;
+            }
+        }
+
+        function showLoginPrompt() {
+            const loginModal = document.createElement('div');
+            loginModal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.8);
+                z-index: 3000;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            `;
+
+            loginModal.innerHTML = `
+                <div style="background: white; padding: 2rem; border-radius: 15px; text-align: center; max-width: 400px; width: 90%;">
+                    <i class="fas fa-lock" style="font-size: 3rem; color: var(--primary-color); margin-bottom: 1rem;"></i>
+                    <h2 style="color: var(--text-primary); margin-bottom: 1rem;">Login Required</h2>
+                    <p style="color: var(--text-secondary); margin-bottom: 2rem;">Please login or sign up to access StudyMate features</p>
+                    <div style="display: flex; gap: 1rem; justify-content: center;">
+                        <button onclick="goToHome()" style="background: var(--primary-color); color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; cursor: pointer;">
+                            Go to Home
+                        </button>
+                        <button onclick="closeLoginPrompt()" style="background: #ddd; color: #333; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; cursor: pointer;">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            loginModal.id = 'loginPromptModal';
+            document.body.appendChild(loginModal);
+        }
+
+        function goToHome() {
+            window.location.href = 'home.html';
+        }
+
+        function closeLoginPrompt() {
+            const modal = document.getElementById('loginPromptModal');
+            if (modal) {
+                document.body.removeChild(modal);
+            }
+        }
+
+        function disableFeaturesUntilLogin() {
+            // Add visual indicators that login is required
+            const featureCards = document.querySelectorAll('.feature-card');
+            featureCards.forEach(card => {
+                const overlay = document.createElement('div');
+                overlay.style.cssText = `
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: rgba(0,0,0,0.1);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    border-radius: 15px;
+                    z-index: 10;
+                `;
+                overlay.innerHTML = '<i class="fas fa-lock" style="color: var(--primary-color); font-size: 2rem; opacity: 0.7;"></i>';
+                card.style.position = 'relative';
+                card.appendChild(overlay);
+            });
+        }
+
+        function openModal(modalId) {
+            // Check if user is logged in for certain modals
+            if (modalId !== 'chatGPTModal') {
+                const user = localStorage.getItem('studymate_user');
+                if (!user) {
+                    showLoginPrompt();
+                    return;
+                }
+            }
+
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // PDF Upload and Analysis
+        function handlePDFUpload(event) {
+            const files = Array.from(event.target.files);
+            if (files.length === 0) return;
+
+            const file = files[0];
+            if (file.type !== 'application/pdf') {
+                showNotification('Please upload a PDF file only', 'error');
+                return;
+            }
+
+            showNotification('Analyzing PDF content...', 'info');
+
+            // Create FormData for file upload
+            const formData = new FormData();
+            formData.append('pdf', file);
+
+            // Upload and analyze PDF
+            fetch('/api/pdf-qa/upload', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    throw new Error(data.error);
+                }
+
+                uploadedPDFContent = {
+                    sessionId: data.sessionId,
+                    filename: data.filename,
+                    keyTopics: data.keyTopics,
+                    summary: data.summary,
+                    textLength: data.textLength
+                };
+
+                // Store in available PDFs for flowchart generation
+                availablePDFs.set(uploadedPDFContent.sessionId, uploadedPDFContent);
+
+                displayPDFAnalysis(uploadedPDFContent);
+                document.getElementById('pdfAnalysis').classList.remove('hidden');
+                showNotification('PDF analyzed successfully! You can now ask questions.', 'success');
+
+                // Refresh PDF selector if it exists
+                refreshPDFList();
+            })
+            .catch(error => {
+                console.error('PDF upload error:', error);
+                showNotification('Failed to analyze PDF: ' + error.message, 'error');
+            });
+        }
+
+        function displayPDFAnalysis(content) {
+            const resultsDiv = document.getElementById('analysisResults');
+            resultsDiv.innerHTML = `
+                <div style="background: var(--bg-secondary); padding: 1.5rem; border-radius: var(--border-radius); margin-bottom: 1rem;">
+                    <h4>📄 ${content.filename}</h4>
+                    <p><strong>Summary:</strong> ${content.summary}</p>
+                    <p><strong>Key Topics:</strong> ${content.keyTopics.join(', ')}</p>
+                    <div style="margin-top: 1rem;">
+                        <strong>🎥 Related YouTube Videos:</strong>
+                        <div style="margin-top: 0.5rem;">
+                            ${content.keyTopics.slice(0, 3).map(topic => `
+                                <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(topic + ' tutorial')}" target="_blank" style="display: block; color: var(--primary-color); margin: 0.25rem 0;">
+                                    📺 ${topic} - Complete Tutorial
+                                </a>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function handlePDFQuestionKeyPress(event) {
+            if (event.key === 'Enter') {
+                askPDFQuestion();
+            }
+        }
+
+        function askPDFQuestion() {
+            const input = document.getElementById('pdfQuestionInput');
+            const question = input.value.trim();
+
+            if (!question) {
+                showNotification('Please enter a question', 'error');
+                return;
+            }
+
+            if (!uploadedPDFContent || !uploadedPDFContent.sessionId) {
+                showNotification('Please upload a PDF first', 'error');
+                return;
+            }
+
+            addPDFMessage(question, true);
+            input.value = '';
+
+            // Show typing indicator
+            addPDFMessage('🤖 Analyzing your question...', false, 'typing');
+
+            // Send question to API
+            fetch(`/api/pdf-qa/${uploadedPDFContent.sessionId}/ask`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ question: question })
+            })
+            .then(response => response.json())
+            .then(data => {
+                // Remove typing indicator
+                const typingMessage = document.querySelector('.typing');
+                if (typingMessage) {
+                    typingMessage.remove();
+                }
+
+                if (data.error) {
+                    throw new Error(data.error);
+                }
+
+                // Display answer (videos only shown if requested)
+                let response = data.answer;
+                if (data.youtubeVideos && data.youtubeVideos.length > 0) {
+                    response += '<br><br><strong>📺 Related Video Tutorials:</strong><br>';
+                    data.youtubeVideos.forEach(video => {
+                        response += `<a href="${video.url}" target="_blank" style="color: var(--primary-color); display: block; margin: 0.25rem 0; text-decoration: none; padding: 0.5rem; background: var(--bg-secondary); border-radius: 8px; border-left: 4px solid var(--primary-color);">🎥 ${video.title}</a>`;
+                    });
+                }
+
+                addPDFMessage(response, false);
+                userScore += data.pointsEarned || 5;
+                showNotification(`Question answered! +${data.pointsEarned || 5} points earned`, 'success');
+            })
+            .catch(error => {
+                // Remove typing indicator
+                const typingMessage = document.querySelector('.typing');
+                if (typingMessage) {
+                    typingMessage.remove();
+                }
+
+                console.error('Q&A error:', error);
+                addPDFMessage('Sorry, I encountered an error while processing your question. Please try again.', false);
+                showNotification('Failed to get answer: ' + error.message, 'error');
+            });
+        }
+
+        function addPDFMessage(content, isUser, className = '') {
+            const chatMessages = document.getElementById('pdfChatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user' : ''} ${className}`;
+            messageDiv.innerHTML = `<div class="message-content">${content}</div>`;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function generatePDFResponse(question) {
+            const responses = [
+                `Based on your uploaded PDF about "${uploadedPDFContent.keyTopics[0]}", here's what I found: This concept is fundamental and appears in multiple contexts throughout your document.`,
+                `Great question about "${question}"! According to your PDF, this topic relates to ${uploadedPDFContent.keyTopics[Math.floor(Math.random() * uploadedPDFContent.keyTopics.length)]}.`,
+                `I found relevant information about "${question}" in your document. This is an important concept for your studies.`
+            ];
+
+            const response = responses[Math.floor(Math.random() * responses.length)];
+
+            // Add YouTube video suggestions based on the question
+            const youtubeLinks = `<br><br><strong>📺 Recommended Videos:</strong><br>
+                <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(question + ' explained')}" target="_blank" style="color: var(--primary-color);">
+                    🎥 ${question} - Detailed Explanation
+                </a><br>
+                <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(question + ' examples')}" target="_blank" style="color: var(--primary-color);">
+                    🎥 ${question} with Examples
+                </a>`;
+
+            return response + youtubeLinks;
+        }
+
+        // MCQ Functions
+        function generateMCQFromPDF() {
+            if (!uploadedPDFContent || !uploadedPDFContent.sessionId) {
+                showNotification('Please upload a PDF first using the PDF Analyzer', 'error');
+                return;
+            }
+
+            const questionCount = parseInt(document.getElementById('mcqQuestionCount').value);
+            const difficulty = document.getElementById('mcqDifficulty').value;
+
+            showNotification('Generating MCQs from your PDF...', 'info');
+
+            // Call API to generate MCQs
+            fetch('/api/smart-mcq/generate', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    questionCount: questionCount,
+                    difficulty: difficulty,
+                    sessionId: uploadedPDFContent.sessionId
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    throw new Error(data.error);
+                }
+
+                currentMCQs = data.questions;
+                displayMCQQuestions(currentMCQs);
+                document.getElementById('mcqUploadSection').classList.add('hidden');
+                document.getElementById('mcqQuestions').classList.remove('hidden');
+                showNotification(data.message, 'success');
+            })
+            .catch(error => {
+                console.error('MCQ generation error:', error);
+                showNotification('Failed to generate MCQs: ' + error.message, 'error');
+            });
+        }
+
+        function generateMCQsFromContent(content, count, difficulty) {
+            const questions = [];
+            const topics = content.keyTopics;
+
+            for (let i = 0; i < count; i++) {
+                const topic = topics[i % topics.length];
+                questions.push({
+                    question: `What is the key concept related to ${topic} as mentioned in your PDF?`,
+                    options: [
+                        `Correct answer about ${topic} from your document`,
+                        `Incorrect option A`,
+                        `Incorrect option B`,
+                        `Incorrect option C`
+                    ],
+                    correct: 0,
+                    explanation: `This question is based on the ${topic} content from your uploaded PDF.`,
+                    difficulty: difficulty
+                });
+            }
+
+            return questions;
+        }
+
+        function displayMCQQuestions(questions) {
+            const container = document.getElementById('questionsContainer');
+            container.innerHTML = questions.map((q, index) => `
+                <div style="background: var(--bg-secondary); padding: 1.5rem; border-radius: var(--border-radius); margin-bottom: 1rem;">
+                    <h4>Question ${index + 1}: ${q.question}</h4>
+                    <div style="margin: 1rem 0;">
+                        ${q.options.map((option, optIndex) => `
+                            <div style="margin: 0.5rem 0;">
+                                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                    <input type="radio" name="q${index}" value="${optIndex}">
+                                    <span>${String.fromCharCode(65 + optIndex)}. ${option}</span>
+                                </label>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <small style="color: var(--text-secondary);">${q.explanation}</small>
+                </div>
+            `).join('');
+        }
+
+        function startMCQQuiz() {
+            showNotification('Quiz started! Answer all questions to see your results.', 'info');
+
+            // Add submit button
+            const container = document.getElementById('questionsContainer');
+            container.innerHTML += `
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="btn" onclick="submitMCQQuiz()" style="width: 100%;">
+                        <i class="fas fa-check"></i> Submit Quiz
+                    </button>
+                </div>
+            `;
+        }
+
+        function submitMCQQuiz() {
+            const answers = [];
+            let correctCount = 0;
+
+            for (let i = 0; i < currentMCQs.length; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                if (selected) {
+                    const answer = parseInt(selected.value);
+                    answers.push(answer);
+                    if (answer === currentMCQs[i].correct) {
+                        correctCount++;
+                    }
+                } else {
+                    answers.push(-1);
+                }
+            }
+
+            const score = Math.round((correctCount / currentMCQs.length) * 100);
+            const points = correctCount * 10;
+            userScore += points;
+
+            displayMCQResults(correctCount, currentMCQs.length, score, points);
+            document.getElementById('mcqQuestions').classList.add('hidden');
+            document.getElementById('mcqResults').classList.remove('hidden');
+
+            showNotification(`Quiz completed! You scored ${score}% and earned ${points} points!`, 'success');
+        }
+
+        function displayMCQResults(correct, total, score, points) {
+            const container = document.getElementById('resultsContainer');
+            container.innerHTML = `
+                <div style="text-align: center; background: var(--bg-secondary); padding: 2rem; border-radius: var(--border-radius);">
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">🎉</div>
+                    <h3>Quiz Completed!</h3>
+                    <div style="margin: 2rem 0;">
+                        <div style="font-size: 2rem; font-weight: bold; color: var(--primary-color);">${score}%</div>
+                        <p>You got ${correct} out of ${total} questions correct</p>
+                        <p style="color: var(--success-color); font-weight: bold;">+${points} points earned!</p>
+                    </div>
+                    <button class="btn" onclick="resetMCQ()" style="margin-right: 1rem;">
+                        <i class="fas fa-redo"></i> Try Again
+                    </button>
+                    <button class="btn" onclick="closeModal('smartMCQModal')">
+                        <i class="fas fa-check"></i> Done
+                    </button>
+                </div>
+            `;
+        }
+
+        function resetMCQ() {
+            document.getElementById('mcqResults').classList.add('hidden');
+            document.getElementById('mcqUploadSection').classList.remove('hidden');
+            currentMCQs = [];
+        }
+
+        // Study Planner Functions
+        function addStudyTask() {
+            const title = document.getElementById('taskTitle').value.trim();
+            const description = document.getElementById('taskDescription').value.trim();
+            const category = document.getElementById('taskCategory').value;
+            const priority = document.getElementById('taskPriority').value;
+            const dueDate = document.getElementById('taskDueDate').value;
+
+            if (!title) {
+                showNotification('Please enter a task title', 'error');
+                return;
+            }
+
+            const task = {
+                id: Date.now(),
+                title,
+                description,
+                category,
+                priority,
+                dueDate,
+                completed: false,
+                createdAt: new Date()
+            };
+
+            currentTasks.push(task);
+            displayTasks();
+            clearTaskForm();
+            userScore += 10;
+            showNotification('Task added successfully! +10 points earned', 'success');
+        }
+
+        function displayTasks() {
+            const container = document.getElementById('tasksContainer');
+
+            if (currentTasks.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: var(--text-secondary);">No tasks yet. Add your first task above!</p>';
+                return;
+            }
+
+            container.innerHTML = currentTasks.map(task => `
+                <div style="background: var(--bg-secondary); padding: 1.5rem; border-radius: var(--border-radius); margin-bottom: 1rem; border-left: 4px solid ${getPriorityColor(task.priority)};">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                        <div style="flex: 1;">
+                            <h4 style="margin-bottom: 0.5rem; ${task.completed ? 'text-decoration: line-through; opacity: 0.6;' : ''}">${task.title}</h4>
+                            <p style="color: var(--text-secondary); margin-bottom: 0.5rem;">${task.description}</p>
+                            <div style="display: flex; gap: 1rem; font-size: 0.9rem; color: var(--text-secondary);">
+                                <span><i class="fas fa-tag"></i> ${task.category}</span>
+                                <span><i class="fas fa-flag"></i> ${task.priority}</span>
+                                ${task.dueDate ? `<span><i class="fas fa-calendar"></i> ${new Date(task.dueDate).toLocaleDateString()}</span>` : ''}
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 0.5rem;">
+                            ${!task.completed ? `<button onclick="completeTask(${task.id})" style="background: var(--success-color); color: white; border: none; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer;"><i class="fas fa-check"></i></button>` : ''}
+                            <button onclick="deleteTask(${task.id})" style="background: var(--error-color); color: white; border: none; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer;"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function completeTask(taskId) {
+            const task = currentTasks.find(t => t.id === taskId);
+            if (task) {
+                task.completed = true;
+                displayTasks();
+                userScore += 20;
+                showNotification('Task completed! +20 points earned', 'success');
+            }
+        }
+
+        function deleteTask(taskId) {
+            currentTasks = currentTasks.filter(t => t.id !== taskId);
+            displayTasks();
+            showNotification('Task deleted', 'info');
+        }
+
+        function clearTaskForm() {
+            document.getElementById('taskTitle').value = '';
+            document.getElementById('taskDescription').value = '';
+            document.getElementById('taskCategory').value = 'study';
+            document.getElementById('taskPriority').value = 'medium';
+            document.getElementById('taskDueDate').value = '';
+        }
+
+        function loadTasks() {
+            displayTasks();
+        }
+
+        function getPriorityColor(priority) {
+            const colors = {
+                low: 'var(--success-color)',
+                medium: 'var(--primary-color)',
+                high: 'var(--warning-color)',
+                urgent: 'var(--error-color)'
+            };
+            return colors[priority] || colors.medium;
+        }
+
+        // Flowchart/Mind Map Functions
+        let currentFlowchartData = null;
+        let availablePDFs = new Map(); // Store uploaded PDFs
+
+        function refreshPDFList() {
+            const selector = document.getElementById('pdfSelector');
+            if (!selector) return;
+
+            // Clear existing options except the first one
+            selector.innerHTML = '<option value="">Choose a PDF...</option>';
+
+            // Add uploaded PDFs
+            availablePDFs.forEach((pdfData, sessionId) => {
+                const option = document.createElement('option');
+                option.value = sessionId;
+                option.textContent = pdfData.filename || `PDF ${sessionId.substring(0, 8)}...`;
+                selector.appendChild(option);
+            });
+
+            // Add current uploaded PDF if exists
+            if (uploadedPDFContent && uploadedPDFContent.sessionId) {
+                availablePDFs.set(uploadedPDFContent.sessionId, uploadedPDFContent);
+                refreshPDFList(); // Refresh to show the new PDF
+            }
+        }
+
+        function generateFlowchart(type) {
+            const selector = document.getElementById('pdfSelector');
+            let selectedSessionId = selector ? selector.value : null;
+
+            // If no PDF selected from dropdown, use current uploaded PDF
+            if (!selectedSessionId && uploadedPDFContent) {
+                selectedSessionId = uploadedPDFContent.sessionId;
+            }
+
+            if (!selectedSessionId) {
+                showNotification('Please select a PDF or upload one first to generate visual content', 'error');
+                return;
+            }
+
+            const selectedPDF = availablePDFs.get(selectedSessionId) || uploadedPDFContent;
+            showNotification(`Generating ${type === 'flowchart' ? 'flowchart' : 'mind map'} for "${selectedPDF.filename || 'Selected PDF'}"...`, 'info');
+
+            const user = JSON.parse(localStorage.getItem('studymate_user'));
+            if (!user) {
+                showNotification('Please login to use this feature', 'error');
+                return;
+            }
+
+            fetch('/api/generate-flowchart', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + user.token,
+                    'user-id': user.userId
+                },
+                body: JSON.stringify({
+                    sessionId: selectedSessionId,
+                    type: type,
+                    filename: selectedPDF.filename
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    currentFlowchartData = data.flowchart;
+                    displayFlowchart(data.flowchart);
+                    showNotification(`${type === 'flowchart' ? 'Flowchart' : 'Mind map'} generated successfully!`, 'success');
+                } else {
+                    showNotification('Failed to generate visualization: ' + data.error, 'error');
+                }
+            })
+            .catch(error => {
+                console.error('Flowchart generation error:', error);
+                showNotification('Error generating visualization', 'error');
+            });
+        }
+
+        function displayFlowchart(flowchartData) {
+            const display = document.getElementById('flowchartDisplay');
+            const title = document.getElementById('flowchartTitle');
+            const container = document.getElementById('flowchartContainer');
+            const metadata = document.getElementById('flowchartMetadata');
+
+            title.textContent = flowchartData.title;
+            display.style.display = 'block';
+
+            if (flowchartData.type === 'mindmap') {
+                renderMindMap(container, flowchartData);
+            } else {
+                renderFlowchart(container, flowchartData);
+            }
+
+            // Display metadata
+            metadata.innerHTML = `
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                    <div><strong>Type:</strong> ${flowchartData.type === 'mindmap' ? 'Mind Map' : 'Flowchart'}</div>
+                    <div><strong>Total Nodes:</strong> ${flowchartData.metadata.totalNodes}</div>
+                    <div><strong>Generated:</strong> ${new Date(flowchartData.metadata.generatedAt).toLocaleString()}</div>
+                    ${flowchartData.metadata.totalConnections ? `<div><strong>Connections:</strong> ${flowchartData.metadata.totalConnections}</div>` : ''}
+                </div>
+            `;
+        }
+
+        function renderMindMap(container, data) {
+            container.innerHTML = '';
+
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('width', '100%');
+            svg.setAttribute('height', '600');
+            svg.setAttribute('viewBox', '0 0 800 600');
+
+            // Central node
+            const centralG = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+            const centralCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            centralCircle.setAttribute('cx', '400');
+            centralCircle.setAttribute('cy', '300');
+            centralCircle.setAttribute('r', '60');
+            centralCircle.setAttribute('fill', '#ff6b35');
+            centralCircle.setAttribute('stroke', '#fff');
+            centralCircle.setAttribute('stroke-width', '3');
+
+            const centralText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            centralText.setAttribute('x', '400');
+            centralText.setAttribute('y', '305');
+            centralText.setAttribute('text-anchor', 'middle');
+            centralText.setAttribute('fill', 'white');
+            centralText.setAttribute('font-weight', 'bold');
+            centralText.setAttribute('font-size', '14');
+            centralText.textContent = data.central.text.length > 15 ? data.central.text.substring(0, 15) + '...' : data.central.text;
+
+            centralG.appendChild(centralCircle);
+            centralG.appendChild(centralText);
+            svg.appendChild(centralG);
+
+            // Branch nodes
+            const angleStep = (2 * Math.PI) / data.branches.length;
+            data.branches.forEach((branch, index) => {
+                const angle = index * angleStep;
+                const branchX = 400 + Math.cos(angle) * 200;
+                const branchY = 300 + Math.sin(angle) * 200;
+
+                // Connection line
+                const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                line.setAttribute('x1', '400');
+                line.setAttribute('y1', '300');
+                line.setAttribute('x2', branchX);
+                line.setAttribute('y2', branchY);
+                line.setAttribute('stroke', '#ddd');
+                line.setAttribute('stroke-width', '2');
+                svg.appendChild(line);
+
+                // Branch node
+                const branchG = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+                const branchRect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                branchRect.setAttribute('x', branchX - 50);
+                branchRect.setAttribute('y', branchY - 20);
+                branchRect.setAttribute('width', '100');
+                branchRect.setAttribute('height', '40');
+                branchRect.setAttribute('fill', '#4ecdc4');
+                branchRect.setAttribute('stroke', '#fff');
+                branchRect.setAttribute('stroke-width', '2');
+                branchRect.setAttribute('rx', '10');
+
+                const branchText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                branchText.setAttribute('x', branchX);
+                branchText.setAttribute('y', branchY + 5);
+                branchText.setAttribute('text-anchor', 'middle');
+                branchText.setAttribute('fill', 'white');
+                branchText.setAttribute('font-weight', 'bold');
+                branchText.setAttribute('font-size', '12');
+                branchText.textContent = branch.text.length > 12 ? branch.text.substring(0, 12) + '...' : branch.text;
+
+                branchG.appendChild(branchRect);
+                branchG.appendChild(branchText);
+                svg.appendChild(branchG);
+
+                // Sub-nodes
+                branch.children.forEach((child, childIndex) => {
+                    const childAngle = angle + (childIndex - branch.children.length / 2) * 0.3;
+                    const childX = branchX + Math.cos(childAngle) * 120;
+                    const childY = branchY + Math.sin(childAngle) * 120;
+
+                    // Connection line
+                    const childLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                    childLine.setAttribute('x1', branchX);
+                    childLine.setAttribute('y1', branchY);
+                    childLine.setAttribute('x2', childX);
+                    childLine.setAttribute('y2', childY);
+                    childLine.setAttribute('stroke', '#ddd');
+                    childLine.setAttribute('stroke-width', '1');
+                    svg.appendChild(childLine);
+
+                    // Child node
+                    const childCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                    childCircle.setAttribute('cx', childX);
+                    childCircle.setAttribute('cy', childY);
+                    childCircle.setAttribute('r', '25');
+                    childCircle.setAttribute('fill', '#45b7d1');
+                    childCircle.setAttribute('stroke', '#fff');
+                    childCircle.setAttribute('stroke-width', '2');
+
+                    const childText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                    childText.setAttribute('x', childX);
+                    childText.setAttribute('y', childY + 3);
+                    childText.setAttribute('text-anchor', 'middle');
+                    childText.setAttribute('fill', 'white');
+                    childText.setAttribute('font-size', '10');
+                    childText.textContent = child.text.length > 8 ? child.text.substring(0, 8) + '...' : child.text;
+
+                    svg.appendChild(childCircle);
+                    svg.appendChild(childText);
+                });
+            });
+
+            container.appendChild(svg);
+        }
+
+        function renderFlowchart(container, data) {
+            container.innerHTML = '';
+
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('width', '100%');
+            svg.setAttribute('height', '800');
+            svg.setAttribute('viewBox', '0 0 800 800');
+
+            // Render connections first
+            data.connections.forEach(connection => {
+                const fromNode = data.nodes.find(n => n.id === connection.from);
+                const toNode = data.nodes.find(n => n.id === connection.to);
+
+                if (fromNode && toNode) {
+                    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                    line.setAttribute('x1', fromNode.position.x);
+                    line.setAttribute('y1', fromNode.position.y);
+                    line.setAttribute('x2', toNode.position.x);
+                    line.setAttribute('y2', toNode.position.y);
+                    line.setAttribute('stroke', '#666');
+                    line.setAttribute('stroke-width', '2');
+                    line.setAttribute('marker-end', 'url(#arrowhead)');
+                    svg.appendChild(line);
+
+                    // Add label if exists
+                    if (connection.label) {
+                        const labelX = (fromNode.position.x + toNode.position.x) / 2;
+                        const labelY = (fromNode.position.y + toNode.position.y) / 2;
+
+                        const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                        label.setAttribute('x', labelX);
+                        label.setAttribute('y', labelY - 5);
+                        label.setAttribute('text-anchor', 'middle');
+                        label.setAttribute('fill', '#666');
+                        label.setAttribute('font-size', '12');
+                        label.setAttribute('font-weight', 'bold');
+                        label.textContent = connection.label;
+                        svg.appendChild(label);
+                    }
+                }
+            });
+
+            // Add arrow marker
+            const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+            const marker = document.createElementNS('http://www.w3.org/2000/svg', 'marker');
+            marker.setAttribute('id', 'arrowhead');
+            marker.setAttribute('markerWidth', '10');
+            marker.setAttribute('markerHeight', '7');
+            marker.setAttribute('refX', '9');
+            marker.setAttribute('refY', '3.5');
+            marker.setAttribute('orient', 'auto');
+
+            const polygon = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+            polygon.setAttribute('points', '0 0, 10 3.5, 0 7');
+            polygon.setAttribute('fill', '#666');
+
+            marker.appendChild(polygon);
+            defs.appendChild(marker);
+            svg.appendChild(defs);
+
+            // Render nodes
+            data.nodes.forEach(node => {
+                const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+
+                let shape;
+                let color;
+
+                switch (node.type) {
+                    case 'start':
+                    case 'end':
+                        shape = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+                        shape.setAttribute('cx', node.position.x);
+                        shape.setAttribute('cy', node.position.y);
+                        shape.setAttribute('rx', '60');
+                        shape.setAttribute('ry', '30');
+                        color = node.type === 'start' ? '#96ceb4' : '#ff6b6b';
+                        break;
+                    case 'decision':
+                        shape = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+                        const points = `${node.position.x},${node.position.y - 30} ${node.position.x + 60},${node.position.y} ${node.position.x},${node.position.y + 30} ${node.position.x - 60},${node.position.y}`;
+                        shape.setAttribute('points', points);
+                        color = '#feca57';
+                        break;
+                    default:
+                        shape = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                        shape.setAttribute('x', node.position.x - 60);
+                        shape.setAttribute('y', node.position.y - 25);
+                        shape.setAttribute('width', '120');
+                        shape.setAttribute('height', '50');
+                        shape.setAttribute('rx', '10');
+                        color = '#45b7d1';
+                }
+
+                shape.setAttribute('fill', color);
+                shape.setAttribute('stroke', '#fff');
+                shape.setAttribute('stroke-width', '2');
+
+                const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                text.setAttribute('x', node.position.x);
+                text.setAttribute('y', node.position.y + 5);
+                text.setAttribute('text-anchor', 'middle');
+                text.setAttribute('fill', 'white');
+                text.setAttribute('font-weight', 'bold');
+                text.setAttribute('font-size', '12');
+
+                // Wrap text if too long
+                const maxLength = 15;
+                const displayText = node.text.length > maxLength ? node.text.substring(0, maxLength) + '...' : node.text;
+                text.textContent = displayText;
+
+                g.appendChild(shape);
+                g.appendChild(text);
+                svg.appendChild(g);
+            });
+
+            container.appendChild(svg);
+        }
+
+        function downloadFlowchart() {
+            if (!currentFlowchartData) return;
+
+            const dataStr = JSON.stringify(currentFlowchartData, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            const url = URL.createObjectURL(dataBlob);
+
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `${currentFlowchartData.title.replace(/\s+/g, '_')}.json`;
+            link.click();
+
+            URL.revokeObjectURL(url);
+            showNotification('Flowchart downloaded successfully!', 'success');
+        }
+
+        function shareFlowchart() {
+            if (!currentFlowchartData) return;
+
+            const shareData = {
+                title: currentFlowchartData.title,
+                text: `Check out this ${currentFlowchartData.type} I created with StudyMate!`,
+                url: window.location.href
+            };
+
+            if (navigator.share) {
+                navigator.share(shareData);
+            } else {
+                // Fallback: copy to clipboard
+                navigator.clipboard.writeText(`${shareData.title}\n${shareData.text}\n${shareData.url}`);
+                showNotification('Share link copied to clipboard!', 'success');
+            }
+        }
+
+        // Learning Games Functions
+        function startGame(gameType) {
+            if (!uploadedPDFContent || !uploadedPDFContent.keyTopics) {
+                showNotification('Please upload a PDF first to generate game content', 'error');
+                return;
+            }
+
+            document.getElementById('gamesMenu').classList.add('hidden');
+            document.getElementById('gameArea').classList.remove('hidden');
+
+            switch(gameType) {
+                case 'word-match':
+                    startWordMatchGame();
+                    break;
+                case 'quick-quiz':
+                    startQuickQuizGame();
+                    break;
+                case 'memory-cards':
+                    startMemoryCardsGame();
+                    break;
+            }
+        }
+
+        let gameState = {
+            selectedTerm: null,
+            selectedDef: null,
+            score: 0,
+            matches: []
+        };
+
+        function startWordMatchGame() {
+            const gameContent = document.getElementById('gameContent');
+            const terms = uploadedPDFContent.keyTopics.slice(0, 4);
+            gameState = { selectedTerm: null, selectedDef: null, score: 0, matches: [] };
+
+            gameContent.innerHTML = `
+                <div class="game-header" style="text-align: center; margin-bottom: 2rem;">
+                    <h3>🧩 Word Match Game</h3>
+                    <p>Match the terms from your PDF with their definitions!</p>
+                    <div class="game-score" style="font-size: 1.2rem; font-weight: 600; color: var(--primary-color);">
+                        Score: <span id="gameScore">0</span> / ${terms.length}
+                    </div>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem;">
+                    <div>
+                        <h4 style="text-align: center; color: var(--primary-color);">📚 Terms from your PDF</h4>
+                        ${terms.map((term, index) => `
+                            <div onclick="selectTerm(${index})" id="term-${index}"
+                                 style="background: var(--primary-color); color: white; padding: 1rem; margin: 0.5rem 0; border-radius: 8px; cursor: pointer; text-align: center; transition: var(--transition); font-weight: 600;"
+                                 onmouseover="this.style.transform='scale(1.05)'"
+                                 onmouseout="this.style.transform='scale(1)'">
+                                ${term}
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div>
+                        <h4 style="text-align: center; color: var(--secondary-color);">🎯 Match with Definitions</h4>
+                        ${terms.sort(() => Math.random() - 0.5).map((term, index) => {
+                            const originalIndex = uploadedPDFContent.keyTopics.slice(0, 4).indexOf(term);
+                            return `
+                                <div onclick="selectDefinition(${originalIndex})" id="def-${originalIndex}"
+                                     style="background: var(--secondary-color); color: white; padding: 1rem; margin: 0.5rem 0; border-radius: 8px; cursor: pointer; text-align: center; transition: var(--transition); font-weight: 600;"
+                                     onmouseover="this.style.transform='scale(1.05)'"
+                                     onmouseout="this.style.transform='scale(1)'">
+                                    Related to ${term}
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button onclick="resetWordMatchGame()" class="btn" style="margin-right: 1rem;">
+                        <i class="fas fa-redo"></i> Reset Game
+                    </button>
+                    <button onclick="backToGamesMenu()" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Back to Games
+                    </button>
+                </div>
+            `;
+        }
+
+        function selectTerm(index) {
+            // Reset previous selections
+            document.querySelectorAll('[id^="term-"]').forEach(el => {
+                el.style.border = 'none';
+                el.style.boxShadow = 'none';
+            });
+
+            const termEl = document.getElementById(`term-${index}`);
+            termEl.style.border = '3px solid var(--accent-color)';
+            termEl.style.boxShadow = '0 0 15px rgba(69, 183, 209, 0.5)';
+
+            gameState.selectedTerm = index;
+
+            if (gameState.selectedDef !== null) {
+                checkWordMatch();
+            }
+        }
+
+        function selectDefinition(index) {
+            // Reset previous selections
+            document.querySelectorAll('[id^="def-"]').forEach(el => {
+                el.style.border = 'none';
+                el.style.boxShadow = 'none';
+            });
+
+            const defEl = document.getElementById(`def-${index}`);
+            defEl.style.border = '3px solid var(--accent-color)';
+            defEl.style.boxShadow = '0 0 15px rgba(69, 183, 209, 0.5)';
+
+            gameState.selectedDef = index;
+
+            if (gameState.selectedTerm !== null) {
+                checkWordMatch();
+            }
+        }
+
+        function checkWordMatch() {
+            const termEl = document.getElementById(`term-${gameState.selectedTerm}`);
+            const defEl = document.getElementById(`def-${gameState.selectedDef}`);
+
+            if (gameState.selectedTerm === gameState.selectedDef) {
+                // Correct match!
+                termEl.style.background = 'var(--success-color)';
+                defEl.style.background = 'var(--success-color)';
+                termEl.style.border = '3px solid var(--success-color)';
+                defEl.style.border = '3px solid var(--success-color)';
+                termEl.onclick = null;
+                defEl.onclick = null;
+
+                gameState.score++;
+                gameState.matches.push(gameState.selectedTerm);
+
+                document.getElementById('gameScore').textContent = gameState.score;
+                showNotification('Perfect match! +10 points', 'success');
+                userScore += 10;
+
+                // Check if game complete
+                if (gameState.score === uploadedPDFContent.keyTopics.slice(0, 4).length) {
+                    setTimeout(() => {
+                        showNotification('🎉 Congratulations! You completed the Word Match game!', 'success');
+                        userScore += 50; // Bonus for completing
+                    }, 500);
+                }
+            } else {
+                // Wrong match
+                termEl.style.background = 'var(--error-color)';
+                defEl.style.background = 'var(--error-color)';
+
+                setTimeout(() => {
+                    termEl.style.background = 'var(--primary-color)';
+                    defEl.style.background = 'var(--secondary-color)';
+                    termEl.style.border = 'none';
+                    defEl.style.border = 'none';
+                    termEl.style.boxShadow = 'none';
+                    defEl.style.boxShadow = 'none';
+                }, 1000);
+
+                showNotification('Try again! Look for the matching concept.', 'error');
+            }
+
+            gameState.selectedTerm = null;
+            gameState.selectedDef = null;
+        }
+
+        function resetWordMatchGame() {
+            startWordMatchGame();
+        }
+
+        let quizTimer = null;
+        let quizTimeLeft = 30;
+        let quizScore = 0;
+
+        function startQuickQuizGame() {
+            const gameContent = document.getElementById('gameContent');
+            const topics = uploadedPDFContent.keyTopics;
+            quizScore = 0;
+            quizTimeLeft = 30;
+
+            gameContent.innerHTML = `
+                <div class="game-header" style="text-align: center; margin-bottom: 2rem;">
+                    <h3>⚡ Quick Quiz Game</h3>
+                    <p>Answer questions about your PDF as fast as you can!</p>
+                    <div style="display: flex; justify-content: center; gap: 2rem; margin: 1rem 0;">
+                        <div style="background: var(--primary-color); color: white; padding: 1rem; border-radius: 8px;">
+                            ⏰ Time: <span id="quizTimer">30</span>s
+                        </div>
+                        <div style="background: var(--success-color); color: white; padding: 1rem; border-radius: 8px;">
+                            🏆 Score: <span id="quizScore">0</span>
+                        </div>
+                    </div>
+                </div>
+                <div id="quizQuestion" style="background: var(--bg-secondary); padding: 2rem; border-radius: var(--border-radius); text-align: center; margin: 2rem 0;">
+                    <h4 style="margin-bottom: 1.5rem;">Which of these topics is from your uploaded PDF?</h4>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <button onclick="quickQuizAnswer(true)" style="background: var(--primary-color); color: white; border: none; padding: 1rem 2rem; border-radius: 8px; cursor: pointer; font-weight: 600; transition: var(--transition);" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                            ${topics[0]}
+                        </button>
+                        <button onclick="quickQuizAnswer(false)" style="background: var(--secondary-color); color: white; border: none; padding: 1rem 2rem; border-radius: 8px; cursor: pointer; font-weight: 600; transition: var(--transition);" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                            Random Unrelated Topic
+                        </button>
+                        <button onclick="quickQuizAnswer(false)" style="background: var(--accent-color); color: white; border: none; padding: 1rem 2rem; border-radius: 8px; cursor: pointer; font-weight: 600; transition: var(--transition);" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                            Another Wrong Answer
+                        </button>
+                        <button onclick="quickQuizAnswer(true)" style="background: var(--warning-color); color: white; border: none; padding: 1rem 2rem; border-radius: 8px; cursor: pointer; font-weight: 600; transition: var(--transition);" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                            ${topics[1] || topics[0]}
+                        </button>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button onclick="backToGamesMenu()" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Back to Games
+                    </button>
+                </div>
+            `;
+
+            startQuizTimer();
+        }
+
+        function startQuizTimer() {
+            quizTimer = setInterval(() => {
+                quizTimeLeft--;
+                document.getElementById('quizTimer').textContent = quizTimeLeft;
+
+                if (quizTimeLeft <= 0) {
+                    clearInterval(quizTimer);
+                    showNotification('Time\'s up! Final score: ' + quizScore, 'info');
+                }
+            }, 1000);
+        }
+
+        function quickQuizAnswer(isCorrect) {
+            if (quizTimeLeft <= 0) return;
+
+            if (isCorrect) {
+                quizScore += 10;
+                document.getElementById('quizScore').textContent = quizScore;
+                showNotification('Correct! +10 points', 'success');
+                userScore += 10;
+            } else {
+                showNotification('Wrong answer! Try again.', 'error');
+            }
+
+            // Generate new question after a short delay
+            setTimeout(() => {
+                if (quizTimeLeft > 0) {
+                    generateNewQuizQuestion();
+                }
+            }, 1000);
+        }
+
+        function generateNewQuizQuestion() {
+            const topics = uploadedPDFContent.keyTopics;
+            const randomTopic = topics[Math.floor(Math.random() * topics.length)];
+            const wrongAnswers = ['Unrelated Topic', 'Random Subject', 'Different Field'];
+
+            document.getElementById('quizQuestion').innerHTML = `
+                <h4 style="margin-bottom: 1.5rem;">Which topic appears in your PDF?</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <button onclick="quickQuizAnswer(true)" style="background: var(--primary-color); color: white; border: none; padding: 1rem 2rem; border-radius: 8px; cursor: pointer; font-weight: 600;">
+                        ${randomTopic}
+                    </button>
+                    <button onclick="quickQuizAnswer(false)" style="background: var(--secondary-color); color: white; border: none; padding: 1rem 2rem; border-radius: 8px; cursor: pointer; font-weight: 600;">
+                        ${wrongAnswers[0]}
+                    </button>
+                    <button onclick="quickQuizAnswer(false)" style="background: var(--accent-color); color: white; border: none; padding: 1rem 2rem; border-radius: 8px; cursor: pointer; font-weight: 600;">
+                        ${wrongAnswers[1]}
+                    </button>
+                    <button onclick="quickQuizAnswer(false)" style="background: var(--warning-color); color: white; border: none; padding: 1rem 2rem; border-radius: 8px; cursor: pointer; font-weight: 600;">
+                        ${wrongAnswers[2]}
+                    </button>
+                </div>
+            `;
+        }
+
+        let memoryGameState = {
+            flippedCards: [],
+            matchedPairs: [],
+            cards: [],
+            canFlip: true
+        };
+
+        function startMemoryCardsGame() {
+            const gameContent = document.getElementById('gameContent');
+            const terms = uploadedPDFContent.keyTopics.slice(0, 6);
+            const cardPairs = terms.concat(terms).sort(() => Math.random() - 0.5);
+
+            memoryGameState = {
+                flippedCards: [],
+                matchedPairs: [],
+                cards: cardPairs,
+                canFlip: true
+            };
+
+            gameContent.innerHTML = `
+                <div class="game-header" style="text-align: center; margin-bottom: 2rem;">
+                    <h3>🧠 Memory Cards Game</h3>
+                    <p>Flip cards to find matching pairs from your PDF topics!</p>
+                    <div style="background: var(--primary-color); color: white; padding: 1rem; border-radius: 8px; display: inline-block;">
+                        🎯 Matches: <span id="memoryScore">0</span> / ${terms.length}
+                    </div>
+                </div>
+                <div id="memoryGrid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 2rem 0; max-width: 600px; margin-left: auto; margin-right: auto;">
+                    ${cardPairs.map((term, index) => `
+                        <div onclick="flipCard(${index})" id="card-${index}"
+                             style="background: var(--primary-color); color: white; padding: 1.5rem; border-radius: 8px; cursor: pointer; text-align: center; min-height: 80px; display: flex; align-items: center; justify-content: center; font-weight: 600; transition: var(--transition); position: relative;"
+                             onmouseover="this.style.transform='scale(1.05)'"
+                             onmouseout="this.style.transform='scale(1)'">
+                            <span class="card-back">?</span>
+                            <span class="card-front" style="display: none;">${term}</span>
+                        </div>
+                    `).join('')}
+                </div>
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button onclick="resetMemoryGame()" class="btn" style="margin-right: 1rem;">
+                        <i class="fas fa-redo"></i> Reset Game
+                    </button>
+                    <button onclick="backToGamesMenu()" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Back to Games
+                    </button>
+                </div>
+            `;
+        }
+
+        function flipCard(index) {
+            if (!memoryGameState.canFlip ||
+                memoryGameState.flippedCards.includes(index) ||
+                memoryGameState.matchedPairs.includes(index)) {
+                return;
+            }
+
+            const card = document.getElementById(`card-${index}`);
+            const cardBack = card.querySelector('.card-back');
+            const cardFront = card.querySelector('.card-front');
+
+            // Flip animation
+            cardBack.style.display = 'none';
+            cardFront.style.display = 'block';
+            card.style.background = 'var(--secondary-color)';
+
+            memoryGameState.flippedCards.push(index);
+
+            if (memoryGameState.flippedCards.length === 2) {
+                memoryGameState.canFlip = false;
+                setTimeout(checkMemoryMatch, 1000);
+            }
+        }
+
+        function checkMemoryMatch() {
+            const [first, second] = memoryGameState.flippedCards;
+            const firstCard = memoryGameState.cards[first];
+            const secondCard = memoryGameState.cards[second];
+
+            if (firstCard === secondCard) {
+                // Match found!
+                memoryGameState.matchedPairs.push(first, second);
+                document.getElementById(`card-${first}`).style.background = 'var(--success-color)';
+                document.getElementById(`card-${second}`).style.background = 'var(--success-color)';
+
+                const matchCount = memoryGameState.matchedPairs.length / 2;
+                document.getElementById('memoryScore').textContent = matchCount;
+
+                showNotification('Great match! +15 points', 'success');
+                userScore += 15;
+
+                // Check if game complete
+                if (memoryGameState.matchedPairs.length === memoryGameState.cards.length) {
+                    setTimeout(() => {
+                        showNotification('🎉 Amazing! You found all pairs!', 'success');
+                        userScore += 100; // Completion bonus
+                    }, 500);
+                }
+            } else {
+                // No match, flip back
+                const firstCardEl = document.getElementById(`card-${first}`);
+                const secondCardEl = document.getElementById(`card-${second}`);
+
+                firstCardEl.querySelector('.card-back').style.display = 'block';
+                firstCardEl.querySelector('.card-front').style.display = 'none';
+                firstCardEl.style.background = 'var(--primary-color)';
+
+                secondCardEl.querySelector('.card-back').style.display = 'block';
+                secondCardEl.querySelector('.card-front').style.display = 'none';
+                secondCardEl.style.background = 'var(--primary-color)';
+            }
+
+            memoryGameState.flippedCards = [];
+            memoryGameState.canFlip = true;
+        }
+
+        function resetMemoryGame() {
+            startMemoryCardsGame();
+        }
+
+        function backToGamesMenu() {
+            // Clear any running timers
+            if (quizTimer) {
+                clearInterval(quizTimer);
+                quizTimer = null;
+            }
+
+            document.getElementById('gameArea').classList.add('hidden');
+            document.getElementById('gamesMenu').classList.remove('hidden');
+        }
+
+        // Chatbot Functions
+        function toggleChatbot() {
+            const chatbotWindow = document.getElementById('chatbotWindow');
+            chatbotWindow.classList.toggle('hidden');
+        }
+
+        function handleChatbotKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendChatbotMessage();
+            }
+        }
+
+        function sendChatbotMessage() {
+            const input = document.getElementById('chatbotInput');
+            const message = input.value.trim();
+
+            if (!message) return;
+
+            addChatbotMessage(message, true);
+            input.value = '';
+
+            // Simulate bot response
+            setTimeout(() => {
+                const response = generateChatbotResponse(message);
+                addChatbotMessage(response, false);
+            }, 1000);
+        }
+
+        function addChatbotMessage(content, isUser) {
+            const chatMessages = document.getElementById('chatbotMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user' : ''}`;
+            messageDiv.innerHTML = `<div class="message-content">${content}</div>`;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function generateChatbotResponse(message) {
+            const responses = [
+                "I'm here to help you with your studies! What specific topic would you like to learn about?",
+                "That's a great question! Have you tried uploading a PDF to get more detailed answers?",
+                "I can help you with PDF analysis, MCQ generation, study planning, and learning games. What interests you most?",
+                "For the best learning experience, I recommend starting with the PDF Analyzer to understand your study material better.",
+                "Would you like me to help you create a study plan or generate some practice questions?"
+            ];
+
+            return responses[Math.floor(Math.random() * responses.length)];
+        }
+
+        // Utility Functions
+        function showNotification(message, type = 'info') {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'success' ? 'var(--success-color)' : type === 'error' ? 'var(--error-color)' : 'var(--primary-color)'};
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: 8px;
+                box-shadow: var(--shadow);
+                z-index: 3000;
+                transition: var(--transition);
+                transform: translateX(100%);
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            // Show notification
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+
+            // Hide notification
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Authentication Functions
+        function openLoginModal() {
+            // For demo purposes, simulate login
+            const email = prompt('Enter your email:');
+            const password = prompt('Enter your password:');
+
+            if (email && password) {
+                login(email, password);
+            }
+        }
+
+        function openSignupModal() {
+            // For demo purposes, simulate signup
+            const name = prompt('Enter your name:');
+            const email = prompt('Enter your email:');
+            const password = prompt('Enter your password:');
+
+            if (name && email && password) {
+                signup(name, email, password);
+            }
+        }
+
+        function login(email, password) {
+            fetch('/api/auth/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    localStorage.setItem('studymate_user', JSON.stringify(data));
+                    updateAuthUI();
+                    showNotification('Login successful!', 'success');
+                    // Remove login overlays
+                    removeLoginOverlays();
+                } else {
+                    showNotification('Login failed: ' + data.error, 'error');
+                }
+            })
+            .catch(error => {
+                console.error('Login error:', error);
+                showNotification('Login failed. Please try again.', 'error');
+            });
+        }
+
+        function signup(name, email, password) {
+            fetch('/api/auth/signup', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, email, password })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    localStorage.setItem('studymate_user', JSON.stringify(data));
+                    updateAuthUI();
+                    showNotification('Account created successfully!', 'success');
+                    // Remove login overlays
+                    removeLoginOverlays();
+                } else {
+                    showNotification('Signup failed: ' + data.error, 'error');
+                }
+            })
+            .catch(error => {
+                console.error('Signup error:', error);
+                showNotification('Signup failed. Please try again.', 'error');
+            });
+        }
+
+        function logout() {
+            localStorage.removeItem('studymate_user');
+            updateAuthUI();
+            showNotification('Logged out successfully!', 'info');
+            // Add login overlays back
+            disableFeaturesUntilLogin();
+        }
+
+        function removeLoginOverlays() {
+            const overlays = document.querySelectorAll('.feature-card > div[style*="position: absolute"]');
+            overlays.forEach(overlay => overlay.remove());
+        }
+
+        function logout() {
+            localStorage.removeItem('studymate_user');
+            showNotification('Logged out successfully!', 'success');
+            setTimeout(() => {
+                window.location.href = 'home.html';
+            }, 1500);
+        }
+
+        function updateAuthUI() {
+            const user = JSON.parse(localStorage.getItem('studymate_user'));
+            const authDiv = document.getElementById('navAuth');
+
+            if (user) {
+                authDiv.innerHTML = `
+                    <div class="user-profile" onclick="openProfile()" style="display: flex; align-items: center; gap: 1rem; background: rgba(255, 255, 255, 0.95); padding: 0.5rem 1rem; border-radius: 25px; backdrop-filter: blur(10px); box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: var(--transition); cursor: pointer;">
+                        <img src="${user.profilePhoto || 'https://via.placeholder.com/40'}" alt="Profile" style="width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--primary-color); object-fit: cover;">
+                        <span style="font-weight: 600; color: var(--text-primary); font-size: 0.95rem;">${user.name}</span>
+                        <button onclick="event.stopPropagation(); logout()" style="background: linear-gradient(135deg, var(--error-color), #e74c3c); color: white; border: none; padding: 0.5rem 1rem; border-radius: 20px; cursor: pointer; font-weight: 600; font-size: 0.85rem; transition: var(--transition); display: flex; align-items: center; gap: 0.25rem;">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                `;
+            } else {
+                authDiv.innerHTML = `
+                    <button class="btn-login" onclick="openLoginModal()" style="padding: 0.75rem 1.5rem; border: none; border-radius: 25px; font-weight: 600; cursor: pointer; transition: var(--transition); display: flex; align-items: center; gap: 0.5rem; font-size: 0.95rem; box-shadow: 0 4px 15px rgba(0,0,0,0.1); background: rgba(255, 255, 255, 0.9); color: var(--primary-color); border: 2px solid var(--primary-color); backdrop-filter: blur(10px);">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                    <button class="btn-signup" onclick="openSignupModal()" style="padding: 0.75rem 1.5rem; border: none; border-radius: 25px; font-weight: 600; cursor: pointer; transition: var(--transition); display: flex; align-items: center; gap: 0.5rem; font-size: 0.95rem; box-shadow: 0 4px 15px rgba(0,0,0,0.1); background: linear-gradient(135deg, var(--primary-color), var(--primary-dark)); color: white; border: 2px solid transparent; margin-left: 1rem;">
+                        <i class="fas fa-user-plus"></i> Sign Up
+                    </button>
+                `;
+            }
+        }
+
+        function openProfile() {
+            window.location.href = 'profile.html';
+        }
+
+        function checkAuthentication() {
+            const user = localStorage.getItem('studymate_user');
+            if (!user) {
+                alert('🔒 Please login to access StudyMate features!\n\nRedirecting to login page...');
+                window.location.href = 'login.html';
+                return false;
+            }
+            return true;
+        }
+
+        // Check authentication immediately when page loads
+        function enforceAuthentication() {
+            const user = localStorage.getItem('studymate_user');
+            if (!user) {
+                alert('🔒 Access Denied!\n\nYou must be logged in to access StudyMate features.\n\nRedirecting to login page...');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // If user is authenticated, show welcome message
+            const userObj = JSON.parse(user);
+            console.log('User authenticated:', userObj.email);
+            showNotification(`Welcome back, ${userObj.name || userObj.email.split('@')[0]}! 🎉`, 'success');
+        }
+
+        // School Features Functions
+        function showSchoolFeatures() {
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.8);
+                z-index: 3000;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                backdrop-filter: blur(5px);
+            `;
+
+            modal.innerHTML = `
+                <div style="background: white; border-radius: 20px; width: 90%; max-width: 800px; max-height: 90vh; overflow-y: auto; padding: 2rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                        <h2 style="color: var(--primary-color); margin: 0;">🏫 School Management System</h2>
+                        <button onclick="closeSchoolModal()" style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">×</button>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                        <div style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 2rem; border-radius: 15px; text-align: center;">
+                            <i class="fas fa-users" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                            <h3>Student Management</h3>
+                            <p>Manage student profiles, attendance, and academic records</p>
+                        </div>
+
+                        <div style="background: linear-gradient(135deg, #ff6b35, #e55a2b); color: white; padding: 2rem; border-radius: 15px; text-align: center;">
+                            <i class="fas fa-chalkboard-teacher" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                            <h3>Teacher Portal</h3>
+                            <p>Comprehensive tools for educators to manage classes and assignments</p>
+                        </div>
+
+                        <div style="background: linear-gradient(135deg, #4ecdc4, #44a08d); color: white; padding: 2rem; border-radius: 15px; text-align: center;">
+                            <i class="fas fa-chart-line" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                            <h3>Analytics Dashboard</h3>
+                            <p>Real-time insights into school performance and student progress</p>
+                        </div>
+
+                        <div style="background: linear-gradient(135deg, #f093fb, #f5576c); color: white; padding: 2rem; border-radius: 15px; text-align: center;">
+                            <i class="fas fa-calendar-alt" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                            <h3>Schedule Management</h3>
+                            <p>Automated timetable generation and resource allocation</p>
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 2rem;">
+                        <button onclick="requestSchoolDemo()" style="background: var(--primary-color); color: white; padding: 1rem 2rem; border: none; border-radius: 10px; font-weight: 600; cursor: pointer;">
+                            Request School Demo
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            modal.onclick = (e) => {
+                if (e.target === modal) closeSchoolModal();
+            };
+
+            document.body.appendChild(modal);
+        }
+
+        function closeSchoolModal() {
+            const modal = document.querySelector('[style*="position: fixed"][style*="backdrop-filter"]');
+            if (modal) {
+                document.body.removeChild(modal);
+            }
+        }
+
+        function requestSchoolDemo() {
+            showNotification('School demo request sent! We\'ll contact you soon.', 'success');
+            closeSchoolModal();
+        }
+
+        function showClassroomTools() {
+            showNotification('Classroom Tools: Interactive whiteboards, real-time collaboration, and digital assignments coming soon!', 'info');
+        }
+
+        function showTeacherDashboard() {
+            showNotification('Teacher Dashboard: Grade management, lesson planning, and student analytics coming soon!', 'info');
+        }
+
+        function showStudentProgress() {
+            showNotification('Student Progress: Detailed analytics, performance tracking, and personalized recommendations coming soon!', 'info');
+        }
+
+        // Initialize drag and drop for PDF upload
+        document.addEventListener('DOMContentLoaded', function() {
+            // FIRST: Enforce authentication before anything else
+            enforceAuthentication();
+
+            // Check authentication and update UI
+            updateAuthUI();
+
+            // Check if user is logged in for features access
+            const user = localStorage.getItem('studymate_user');
+            if (!user) {
+                // Show login prompt but don't redirect immediately
+                showNotification('Please login to access all StudyMate features', 'info');
+                // Disable feature functionality until login
+                disableFeaturesUntilLogin();
+            }
+            const uploadArea = document.getElementById('pdfUploadArea');
+
+            if (uploadArea) {
+                uploadArea.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    uploadArea.classList.add('dragover');
+                });
+
+                uploadArea.addEventListener('dragleave', () => {
+                    uploadArea.classList.remove('dragover');
+                });
+
+                uploadArea.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    uploadArea.classList.remove('dragover');
+                    const files = Array.from(e.dataTransfer.files).filter(file => file.type === 'application/pdf');
+                    if (files.length > 0) {
+                        document.getElementById('pdfInput').files = e.dataTransfer.files;
+                        handlePDFUpload({ target: { files } });
+                    }
+                });
+            }
+
+            // Close modals when clicking outside
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        modal.classList.remove('active');
+                    }
+                });
+            });
+
+            // Welcome message
+            setTimeout(() => {
+                showNotification('Welcome to StudyMate Features! Upload a PDF to get started. 🚀', 'success');
+            }, 1000);
+        });
+
+        // ChatGPT-Style Modal Functions
+        let conversationHistory = [];
+        let isTyping = false;
+
+        function openChatGPTModal() {
+            document.getElementById('chatGPTModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            document.getElementById('chatGPTInput').focus();
+        }
+
+        function closeChatGPTModal() {
+            document.getElementById('chatGPTModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function handleChatKeydown(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                sendChatGPTMessage();
+            }
+        }
+
+        function adjustTextareaHeight(textarea) {
+            const sendButton = document.getElementById('sendButton');
+            const hasContent = textarea.value.trim().length > 0;
+
+            sendButton.disabled = !hasContent;
+            sendButton.style.background = hasContent ? '#10a37f' : '#565869';
+            sendButton.style.cursor = hasContent ? 'pointer' : 'not-allowed';
+
+            textarea.style.height = 'auto';
+            textarea.style.height = Math.min(textarea.scrollHeight, 120) + 'px';
+        }
+
+        function sendChatGPTMessage() {
+            const input = document.getElementById('chatGPTInput');
+            const message = input.value.trim();
+
+            if (!message || isTyping) return;
+
+            addChatGPTMessage(message, true);
+            conversationHistory.push({ role: 'user', content: message });
+
+            input.value = '';
+            adjustTextareaHeight(input);
+
+            isTyping = true;
+            showTypingIndicator();
+
+            const context = {
+                hasUploadedPDF: !!uploadedPDFContent,
+                pdfTopics: uploadedPDFContent?.keyTopics || [],
+                userScore: userScore,
+                conversationHistory: conversationHistory.slice(-10),
+                page: 'features'
+            };
+
+            fetch('/api/chatbot/message', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    message: message,
+                    context: context
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                hideTypingIndicator();
+                isTyping = false;
+                typeAIResponse(data.response);
+                conversationHistory.push({ role: 'assistant', content: data.response });
+            })
+            .catch(error => {
+                hideTypingIndicator();
+                isTyping = false;
+                console.error('ChatGPT error:', error);
+                addChatGPTMessage('I apologize, but I encountered an error. Please try again.', false);
+            });
+        }
+
+        function addChatGPTMessage(message, isUser) {
+            const messagesContainer = document.getElementById('chatGPTMessages');
+
+            const welcomeMsg = messagesContainer.querySelector('[style*="padding: 2rem; text-align: center"]');
+            if (welcomeMsg) {
+                welcomeMsg.remove();
+            }
+
+            const messageDiv = document.createElement('div');
+            messageDiv.style.cssText = `
+                padding: 1.5rem 2rem;
+                border-bottom: 1px solid #444654;
+                display: flex;
+                gap: 1rem;
+                align-items: flex-start;
+                background: ${isUser ? '#343541' : '#444654'};
+                animation: fadeInUp 0.3s ease;
+            `;
+
+            const avatar = document.createElement('div');
+            avatar.style.cssText = `
+                width: 35px;
+                height: 35px;
+                border-radius: 6px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1rem;
+                flex-shrink: 0;
+                ${isUser ?
+                    'background: #5436da; color: white;' :
+                    'background: linear-gradient(135deg, #10a37f, #0d8f6b); color: white;'
+                }
+            `;
+            avatar.innerHTML = isUser ? '<i class="fas fa-user"></i>' : '<i class="fas fa-brain"></i>';
+
+            const content = document.createElement('div');
+            content.style.cssText = `
+                flex: 1;
+                color: white;
+                line-height: 1.6;
+                font-size: 1rem;
+                word-wrap: break-word;
+                white-space: pre-wrap;
+            `;
+            content.textContent = message;
+
+            messageDiv.appendChild(avatar);
+            messageDiv.appendChild(content);
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            const messagesContainer = document.getElementById('chatGPTMessages');
+
+            const typingDiv = document.createElement('div');
+            typingDiv.id = 'typingIndicator';
+            typingDiv.style.cssText = `
+                padding: 1.5rem 2rem;
+                border-bottom: 1px solid #444654;
+                display: flex;
+                gap: 1rem;
+                align-items: flex-start;
+                background: #444654;
+            `;
+
+            const avatar = document.createElement('div');
+            avatar.style.cssText = `
+                width: 35px;
+                height: 35px;
+                border-radius: 6px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1rem;
+                background: linear-gradient(135deg, #10a37f, #0d8f6b);
+                color: white;
+            `;
+            avatar.innerHTML = '<i class="fas fa-brain"></i>';
+
+            const content = document.createElement('div');
+            content.style.cssText = `
+                flex: 1;
+                color: #8e8ea0;
+                line-height: 1.6;
+                font-size: 1rem;
+                font-style: italic;
+            `;
+            content.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <span>StudyMate AI is thinking</span>
+                    <div style="display: flex; gap: 2px;">
+                        <div style="width: 4px; height: 4px; background: #8e8ea0; border-radius: 50%; animation: pulse 1.5s infinite;"></div>
+                        <div style="width: 4px; height: 4px; background: #8e8ea0; border-radius: 50%; animation: pulse 1.5s infinite 0.2s;"></div>
+                        <div style="width: 4px; height: 4px; background: #8e8ea0; border-radius: 50%; animation: pulse 1.5s infinite 0.4s;"></div>
+                    </div>
+                </div>
+            `;
+
+            typingDiv.appendChild(avatar);
+            typingDiv.appendChild(content);
+            messagesContainer.appendChild(typingDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function hideTypingIndicator() {
+            const typingIndicator = document.getElementById('typingIndicator');
+            if (typingIndicator) {
+                typingIndicator.remove();
+            }
+        }
+
+        function typeAIResponse(message) {
+            const messagesContainer = document.getElementById('chatGPTMessages');
+
+            const messageDiv = document.createElement('div');
+            messageDiv.style.cssText = `
+                padding: 1.5rem 2rem;
+                border-bottom: 1px solid #444654;
+                display: flex;
+                gap: 1rem;
+                align-items: flex-start;
+                background: #444654;
+                animation: fadeInUp 0.3s ease;
+            `;
+
+            const avatar = document.createElement('div');
+            avatar.style.cssText = `
+                width: 35px;
+                height: 35px;
+                border-radius: 6px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1rem;
+                background: linear-gradient(135deg, #10a37f, #0d8f6b);
+                color: white;
+                flex-shrink: 0;
+            `;
+            avatar.innerHTML = '<i class="fas fa-brain"></i>';
+
+            const content = document.createElement('div');
+            content.style.cssText = `
+                flex: 1;
+                color: white;
+                line-height: 1.6;
+                font-size: 1rem;
+                word-wrap: break-word;
+                white-space: pre-wrap;
+            `;
+
+            messageDiv.appendChild(avatar);
+            messageDiv.appendChild(content);
+            messagesContainer.appendChild(messageDiv);
+
+            let i = 0;
+            const typeInterval = setInterval(() => {
+                content.textContent = message.substring(0, i);
+                i++;
+
+                if (i > message.length) {
+                    clearInterval(typeInterval);
+                }
+
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }, 20);
+        }
+
+        // Add CSS animations
+        const chatGPTStyle = document.createElement('style');
+        chatGPTStyle.textContent = `
+            @keyframes fadeInUp {
+                from { opacity: 0; transform: translateY(20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+
+            @keyframes pulse {
+                0%, 100% { opacity: 0.4; }
+                50% { opacity: 1; }
+            }
+
+            #chatbotButton:hover {
+                transform: scale(1.1) !important;
+                box-shadow: 0 12px 40px rgba(16, 163, 127, 0.4) !important;
+            }
+        `;
+        document.head.appendChild(chatGPTStyle);
+
+
+
+
+
+
+
+
+    </script>
+
+    <!-- W3Schools style Footer -->
+    <footer style="background: #282A35; color: white; padding: 40px 20px; margin-top: 50px;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-bottom: 30px;">
+                <!-- About Section -->
+                <div>
+                    <h3 style="color: white; margin-bottom: 15px; font-size: 1.2rem;">StudyMate</h3>
+                    <p style="color: #cccccc; line-height: 1.6; margin-bottom: 15px;">
+                        Your AI-powered learning companion. Transform your study experience with intelligent PDF analysis,
+                        interactive quizzes, and personalized learning paths.
+                    </p>
+                    <div style="display: flex; gap: 10px;">
+                        <a href="#" style="color: #04AA6D; font-size: 1.2rem; text-decoration: none;"><i class="fab fa-facebook"></i></a>
+                        <a href="#" style="color: #04AA6D; font-size: 1.2rem; text-decoration: none;"><i class="fab fa-twitter"></i></a>
+                        <a href="#" style="color: #04AA6D; font-size: 1.2rem; text-decoration: none;"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" style="color: #04AA6D; font-size: 1.2rem; text-decoration: none;"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 style="color: white; margin-bottom: 15px; font-size: 1.2rem;">Quick Links</h3>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 8px;"><a href="/" style="color: #cccccc; text-decoration: none;">Home</a></li>
+                        <li style="margin-bottom: 8px;"><a href="features.html" style="color: #cccccc; text-decoration: none;">Features</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#tutorials" style="color: #cccccc; text-decoration: none;">Tutorials</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#references" style="color: #cccccc; text-decoration: none;">References</a></li>
+                        <li style="margin-bottom: 8px;"><a href="community.html" style="color: #cccccc; text-decoration: none;">Community</a></li>
+                        <li style="margin-bottom: 8px;"><a href="contact.html" style="color: #cccccc; text-decoration: none;">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Features -->
+                <div>
+                    <h3 style="color: white; margin-bottom: 15px; font-size: 1.2rem;">Features</h3>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 8px;"><a href="#pdf-analyzer" style="color: #cccccc; text-decoration: none;">PDF Analyzer</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#ai-tutor" style="color: #cccccc; text-decoration: none;">AI Tutor</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#mcq-generator" style="color: #cccccc; text-decoration: none;">MCQ Generator</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#learning-games" style="color: #cccccc; text-decoration: none;">Learning Games</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#progress-tracking" style="color: #cccccc; text-decoration: none;">Progress Tracking</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#study-planner" style="color: #cccccc; text-decoration: none;">Study Planner</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h3 style="color: white; margin-bottom: 15px; font-size: 1.2rem;">Contact Us</h3>
+                    <div style="color: #cccccc; line-height: 1.8;">
+                        <p style="margin-bottom: 10px;">
+                            <i class="fas fa-envelope" style="color: #04AA6D; margin-right: 8px;"></i>
+                            <a href="mailto:vinishp0347@gmail.com" style="color: #cccccc; text-decoration: none;">vinishp0347@gmail.com</a>
+                        </p>
+                        <p style="margin-bottom: 10px;">
+                            <i class="fas fa-phone" style="color: #04AA6D; margin-right: 8px;"></i>
+                            <a href="tel:+919751172686" style="color: #cccccc; text-decoration: none;">+91 9751172686</a>
+                        </p>
+                        <p style="margin-bottom: 15px;">
+                            <i class="fas fa-clock" style="color: #04AA6D; margin-right: 8px;"></i>
+                            24/7 AI Support Available
+                        </p>
+                        <a href="contact.html" style="background: #04AA6D; color: white; padding: 8px 16px; text-decoration: none; border-radius: 4px; display: inline-block;">
+                            Get Support
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div style="border-top: 1px solid #444; padding-top: 20px; text-align: center;">
+                <p style="color: #cccccc; margin: 0;">
+                    &copy; 2024 StudyMate. All rights reserved. Made with ❤️ by
+                    <span style="color: #04AA6D; font-weight: 600;">Vinish, Sarmithaa & Sai Krishnan</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Voice Assistant -->
+    <div class="voice-assistant">
+        <button id="voiceBtn" class="voice-btn" onclick="toggleVoiceChat()" title="AI Voice Assistant">
+            <i class="fas fa-microphone"></i>
+        </button>
+    </div>
+
+    <!-- Voice Chat Interface -->
+    <div id="voiceChat" class="voice-chat">
+        <div class="voice-chat-header">
+            <h3><i class="fas fa-robot"></i> Gemini AI Assistant</h3>
+            <button class="close-chat" onclick="closeVoiceChat()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="voice-chat-body" id="voiceChatBody">
+            <div class="voice-status" id="voiceStatus">
+                🎓 Hi! I'm your StudyMate AI voice assistant. Ask me anything about your studies!
+            </div>
+        </div>
+        <div class="voice-controls">
+            <button id="listenBtn" class="voice-control-btn btn-listen" onclick="startListening()">
+                <i class="fas fa-microphone"></i> Listen
+            </button>
+            <button id="stopBtn" class="voice-control-btn btn-stop" onclick="stopListening()" style="display: none;">
+                <i class="fas fa-stop"></i> Stop
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Voice Assistant Integration for Features Page
+        const GEMINI_API_KEY = 'YOUR_GEMINI_API_KEY';
+
+        let isListening = false;
+        let isSpeaking = false;
+        let recognition = null;
+        let synthesis = window.speechSynthesis;
+        let voiceChatOpen = false;
+
+        // Initialize Speech Recognition
+        function initSpeechRecognition() {
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                recognition = new SpeechRecognition();
+
+                recognition.continuous = false;
+                recognition.interimResults = false;
+                recognition.lang = 'en-US';
+
+                recognition.onstart = function() {
+                    isListening = true;
+                    updateVoiceUI();
+                    updateVoiceStatus('🎤 Listening... Ask me about your studies!');
+                };
+
+                recognition.onresult = function(event) {
+                    const transcript = event.results[0][0].transcript;
+                    addVoiceMessage(transcript, 'user');
+                    processStudyQuery(transcript);
+                };
+
+                recognition.onerror = function(event) {
+                    console.error('Speech recognition error:', event.error);
+                    updateVoiceStatus('❌ Sorry, I couldn\'t hear you clearly. Please try again.');
+                    isListening = false;
+                    updateVoiceUI();
+                };
+
+                recognition.onend = function() {
+                    isListening = false;
+                    updateVoiceUI();
+                };
+            } else {
+                updateVoiceStatus('❌ Voice recognition is not supported in your browser.');
+            }
+        }
+
+        // Process study-related queries
+        async function processStudyQuery(query) {
+            updateVoiceStatus('🤔 Analyzing your question...');
+
+            try {
+                // Get user context for personalized responses
+                const user = JSON.parse(localStorage.getItem('studymate_user') || '{}');
+                const profile = JSON.parse(localStorage.getItem('studymate_profile') || '{}');
+
+                const userContext = {
+                    email: user.email,
+                    name: user.name,
+                    educationLevel: profile.studyInfo?.educationLevel,
+                    fieldOfStudy: profile.studyInfo?.fieldOfStudy,
+                    learningGoals: profile.studyInfo?.learningGoals,
+                    context: 'features_page'
+                };
+
+                // Call server API for intelligent response
+                const response = await fetch('/api/voice/query', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        query: query,
+                        userContext: userContext
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    addVoiceMessage(data.response, 'ai');
+                    speakResponse(data.response);
+                } else {
+                    throw new Error(data.message || 'Failed to get response');
+                }
+
+            } catch (error) {
+                console.error('Error processing query:', error);
+                const errorMsg = 'Sorry, I encountered an error. Please try asking again.';
+                addVoiceMessage(errorMsg, 'ai');
+                speakResponse(errorMsg);
+            }
+        }
+
+        // Generate study-focused responses
+        async function generateStudyResponse(query) {
+            await new Promise(resolve => setTimeout(resolve, 1000));
+
+            const lowerQuery = query.toLowerCase();
+
+            // Study-specific responses
+            if (lowerQuery.includes('pdf') || lowerQuery.includes('document')) {
+                return 'I can help you analyze PDFs! Use the PDF Analyzer feature to upload documents and get summaries, key points, and generate quizzes from your study materials.';
+            }
+
+            if (lowerQuery.includes('quiz') || lowerQuery.includes('test') || lowerQuery.includes('mcq')) {
+                return 'Great! I can help you create quizzes from your study materials. Upload a PDF and I\'ll generate multiple-choice questions to test your knowledge.';
+            }
+
+            if (lowerQuery.includes('math') || lowerQuery.includes('mathematics')) {
+                return 'Mathematics is my specialty! I can help with algebra, calculus, geometry, statistics, and more. What specific math topic would you like to explore?';
+            }
+
+            if (lowerQuery.includes('science') || lowerQuery.includes('physics') || lowerQuery.includes('chemistry') || lowerQuery.includes('biology')) {
+                return 'Science is fascinating! I can explain concepts in physics, chemistry, biology, and other sciences. Which scientific topic interests you?';
+            }
+
+            if (lowerQuery.includes('study plan') || lowerQuery.includes('schedule')) {
+                return 'I can help you create an effective study plan! Tell me about your subjects, available time, and goals, and I\'ll suggest a personalized study schedule.';
+            }
+
+            if (lowerQuery.includes('exam') || lowerQuery.includes('preparation')) {
+                return 'Exam preparation is crucial! I can help you create study schedules, practice questions, and review strategies. What exam are you preparing for?';
+            }
+
+            if (lowerQuery.includes('help') || lowerQuery.includes('how')) {
+                return 'I\'m here to help with all your study needs! I can analyze PDFs, create quizzes, explain concepts, help with homework, and create study plans. What would you like to work on?';
+            }
+
+            return `That's an interesting question about "${query}"! As your StudyMate AI assistant, I can help you understand this topic better. Would you like me to break it down into simpler concepts or provide study resources?`;
+        }
+
+        // Voice UI functions (same as main page)
+        function toggleVoiceChat() {
+            voiceChatOpen = !voiceChatOpen;
+            const voiceChat = document.getElementById('voiceChat');
+
+            if (voiceChatOpen) {
+                voiceChat.classList.add('active');
+                if (!recognition) {
+                    initSpeechRecognition();
+                }
+            } else {
+                voiceChat.classList.remove('active');
+                stopListening();
+                stopSpeaking();
+            }
+        }
+
+        function closeVoiceChat() {
+            voiceChatOpen = false;
+            document.getElementById('voiceChat').classList.remove('active');
+            stopListening();
+            stopSpeaking();
+        }
+
+        function startListening() {
+            if (recognition && !isListening) {
+                recognition.start();
+            }
+        }
+
+        function stopListening() {
+            if (recognition && isListening) {
+                recognition.stop();
+            }
+        }
+
+        function stopSpeaking() {
+            if (synthesis && isSpeaking) {
+                synthesis.cancel();
+                isSpeaking = false;
+                updateVoiceUI();
+            }
+        }
+
+        function speakResponse(text) {
+            if (synthesis) {
+                synthesis.cancel();
+
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                utterance.volume = 0.8;
+
+                utterance.onstart = function() {
+                    isSpeaking = true;
+                    updateVoiceUI();
+                    updateVoiceStatus('🔊 Speaking...');
+                };
+
+                utterance.onend = function() {
+                    isSpeaking = false;
+                    updateVoiceUI();
+                    updateVoiceStatus('💬 Ready for your next question!');
+                };
+
+                synthesis.speak(utterance);
+            }
+        }
+
+        function updateVoiceUI() {
+            const voiceBtn = document.getElementById('voiceBtn');
+            const listenBtn = document.getElementById('listenBtn');
+            const stopBtn = document.getElementById('stopBtn');
+
+            voiceBtn.className = 'voice-btn';
+            if (isListening) {
+                voiceBtn.classList.add('listening');
+                voiceBtn.innerHTML = '<i class="fas fa-microphone"></i>';
+                listenBtn.style.display = 'none';
+                stopBtn.style.display = 'inline-block';
+            } else if (isSpeaking) {
+                voiceBtn.classList.add('speaking');
+                voiceBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+                listenBtn.style.display = 'inline-block';
+                stopBtn.style.display = 'none';
+            } else {
+                voiceBtn.innerHTML = '<i class="fas fa-microphone"></i>';
+                listenBtn.style.display = 'inline-block';
+                stopBtn.style.display = 'none';
+            }
+        }
+
+        function updateVoiceStatus(message) {
+            document.getElementById('voiceStatus').innerHTML = message;
+        }
+
+        function addVoiceMessage(message, sender) {
+            const chatBody = document.getElementById('voiceChatBody');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `voice-message ${sender}`;
+
+            if (sender === 'user') {
+                messageDiv.innerHTML = `<strong>You:</strong> ${message}`;
+            } else {
+                messageDiv.innerHTML = `<strong>AI:</strong> ${message}`;
+            }
+
+            const statusDiv = document.getElementById('voiceStatus');
+            if (statusDiv && statusDiv.parentNode === chatBody) {
+                chatBody.removeChild(statusDiv);
+            }
+
+            chatBody.appendChild(messageDiv);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community - StudyMate</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* W3Schools inspired color scheme */
+            --primary-color: #04AA6D;
+            --primary-dark: #059862;
+            --secondary-color: #FFC107;
+            --accent-color: #2196F3;
+            --success-color: #4CAF50;
+            --warning-color: #FF9800;
+            --error-color: #f44336;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f1f1f1;
+            --bg-tertiary: #e7e9eb;
+            --text-primary: #000000;
+            --text-secondary: #757575;
+            --border-color: #cccccc;
+            --border-radius: 4px;
+            --shadow: 0 2px 4px rgba(0,0,0,0.1);
+            --transition: all 0.2s ease;
+            --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            padding-top: 80px;
+        }
+
+        /* Navigation */
+        /* W3Schools style Navigation */
+        .navbar {
+            background: var(--primary-color);
+            padding: 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.16);
+            height: 50px;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            height: 50px;
+        }
+
+        .nav-logo {
+            background: var(--primary-dark);
+            color: white;
+            padding: 8px 16px;
+            font-size: 18px;
+            font-weight: normal;
+            text-decoration: none;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            box-sizing: border-box;
+        }
+
+        .nav-logo:hover {
+            background: #059862;
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            height: 50px;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            height: 50px;
+            box-sizing: border-box;
+            transition: background-color 0.3s;
+            font-size: 15px;
+        }
+
+        .nav-link:hover {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-link.active {
+            background: var(--primary-dark);
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+
+        /* Community Layout */
+        .community-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 2rem;
+        }
+
+        .main-content {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        /* Search and Filters */
+        .search-section {
+            padding: 2rem;
+            border-bottom: 1px solid var(--bg-secondary);
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 2px solid var(--bg-secondary);
+            border-radius: 25px;
+            font-size: 1rem;
+        }
+
+        .search-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .filters {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-select {
+            padding: 0.5rem;
+            border: 2px solid var(--bg-secondary);
+            border-radius: 8px;
+            background: white;
+        }
+
+        /* Student Cards */
+        .students-grid {
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .student-card {
+            background: var(--bg-secondary);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .student-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .student-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .student-avatar {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .student-info h3 {
+            margin-bottom: 0.25rem;
+            color: var(--text-primary);
+        }
+
+        .student-info p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .student-details {
+            margin-bottom: 1rem;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .detail-item i {
+            color: var(--primary-color);
+            width: 16px;
+        }
+
+        .student-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            border: 2px solid var(--bg-secondary);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Sidebar Widgets */
+        .widget {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+        }
+
+        .widget h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+        }
+
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--bg-secondary);
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--secondary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-content h5 {
+            margin-bottom: 0.25rem;
+            font-size: 0.9rem;
+        }
+
+        .activity-content p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .community-container {
+                grid-template-columns: 1fr;
+                padding: 1rem;
+            }
+            
+            .students-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .search-bar {
+                flex-direction: column;
+            }
+            
+            .filters {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="home.html" class="nav-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>StudyMate</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="home.html" class="nav-link">Home</a></li>
+                <li><a href="features.html" class="nav-link">Features</a></li>
+                <li><a href="community.html" class="nav-link" style="color: var(--primary-color);">Community</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div style="margin-left: auto; display: flex; align-items: center; gap: 10px;">
+                <a href="login.html" class="nav-link" style="border: 1px solid rgba(255,255,255,0.3); border-radius: 4px; padding: 8px 16px;">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </a>
+                <a href="signup.html" class="nav-link" style="background: var(--secondary-color); color: black; border-radius: 4px; font-weight: 600; padding: 8px 16px;">
+                    <i class="fas fa-user-plus"></i> Sign Up Free
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="community-container">
+        <div class="main-content">
+            <div class="page-header">
+                <h1><i class="fas fa-users"></i> Student Community</h1>
+                <p>Connect with students from your college or school and build study networks</p>
+            </div>
+
+            <div class="search-section">
+                <div class="search-bar">
+                    <input type="text" class="search-input" id="searchInput" placeholder="Search students by name, institution, or course...">
+                    <button class="search-btn" onclick="searchStudents()">
+                        <i class="fas fa-search"></i> Search
+                    </button>
+                </div>
+                <div class="filters">
+                    <select class="filter-select" id="institutionFilter">
+                        <option value="">All Institutions</option>
+                        <option value="anna-university">Anna University</option>
+                        <option value="iit-madras">IIT Madras</option>
+                        <option value="vit-chennai">VIT Chennai</option>
+                        <option value="srmist">SRMIST</option>
+                    </select>
+                    <select class="filter-select" id="courseFilter">
+                        <option value="">All Courses</option>
+                        <option value="computer-science">Computer Science</option>
+                        <option value="electronics">Electronics</option>
+                        <option value="mechanical">Mechanical</option>
+                        <option value="civil">Civil Engineering</option>
+                    </select>
+                    <select class="filter-select" id="yearFilter">
+                        <option value="">All Years</option>
+                        <option value="1">1st Year</option>
+                        <option value="2">2nd Year</option>
+                        <option value="3">3rd Year</option>
+                        <option value="4">4th Year</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="students-grid" id="studentsGrid">
+                <!-- Students will be loaded here -->
+            </div>
+        </div>
+
+        <div class="sidebar">
+            <div class="widget">
+                <h3><i class="fas fa-chart-bar"></i> Community Stats</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">2,547</div>
+                        <div class="stat-label">Active Students</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">156</div>
+                        <div class="stat-label">Institutions</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">89</div>
+                        <div class="stat-label">Study Groups</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">1,234</div>
+                        <div class="stat-label">Connections</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="widget">
+                <h3><i class="fas fa-clock"></i> Recent Activity</h3>
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <div class="activity-avatar">R</div>
+                        <div class="activity-content">
+                            <h5>Rahul joined Computer Science group</h5>
+                            <p>2 minutes ago</p>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-avatar">P</div>
+                        <div class="activity-content">
+                            <h5>Priya shared study notes</h5>
+                            <p>15 minutes ago</p>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-avatar">A</div>
+                        <div class="activity-content">
+                            <h5>Arjun created new study group</h5>
+                            <p>1 hour ago</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="widget">
+                <h3><i class="fas fa-star"></i> Top Contributors</h3>
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <div class="activity-avatar">S</div>
+                        <div class="activity-content">
+                            <h5>Sneha Kumar</h5>
+                            <p>125 helpful answers</p>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-avatar">V</div>
+                        <div class="activity-content">
+                            <h5>Vikram Singh</h5>
+                            <p>98 study materials shared</p>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-avatar">M</div>
+                        <div class="activity-content">
+                            <h5>Maya Patel</h5>
+                            <p>87 study groups created</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mock student data
+        const mockStudents = [
+            {
+                id: 1,
+                name: "Rahul Kumar",
+                institution: "Anna University",
+                course: "B.Tech Computer Science",
+                year: "3rd Year",
+                city: "Chennai",
+                avatar: "R",
+                studyGroups: ["Data Structures", "Algorithms"],
+                lastActive: "2 hours ago"
+            },
+            {
+                id: 2,
+                name: "Priya Sharma",
+                institution: "IIT Madras",
+                course: "B.Tech Electronics",
+                year: "2nd Year",
+                city: "Chennai",
+                avatar: "P",
+                studyGroups: ["Circuit Analysis", "Digital Electronics"],
+                lastActive: "1 hour ago"
+            },
+            {
+                id: 3,
+                name: "Arjun Patel",
+                institution: "VIT Chennai",
+                course: "B.Tech Mechanical",
+                year: "4th Year",
+                city: "Chennai",
+                avatar: "A",
+                studyGroups: ["Thermodynamics", "Machine Design"],
+                lastActive: "30 minutes ago"
+            },
+            {
+                id: 4,
+                name: "Sneha Reddy",
+                institution: "SRMIST",
+                course: "B.Tech Civil",
+                year: "1st Year",
+                city: "Chennai",
+                avatar: "S",
+                studyGroups: ["Engineering Mechanics", "Building Materials"],
+                lastActive: "5 minutes ago"
+            },
+            {
+                id: 5,
+                name: "Vikram Singh",
+                institution: "Anna University",
+                course: "B.Tech Computer Science",
+                year: "2nd Year",
+                city: "Chennai",
+                avatar: "V",
+                studyGroups: ["Programming", "Database Systems"],
+                lastActive: "1 day ago"
+            },
+            {
+                id: 6,
+                name: "Maya Gupta",
+                institution: "IIT Madras",
+                course: "B.Tech Electronics",
+                year: "3rd Year",
+                city: "Chennai",
+                avatar: "M",
+                studyGroups: ["Signal Processing", "Communication Systems"],
+                lastActive: "3 hours ago"
+            }
+        ];
+
+        let filteredStudents = [...mockStudents];
+
+        function displayStudents(students) {
+            const grid = document.getElementById('studentsGrid');
+            
+            if (students.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: var(--text-secondary);">
+                        <i class="fas fa-users" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+                        <h3>No students found</h3>
+                        <p>Try adjusting your search criteria</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = students.map(student => `
+                <div class="student-card" onclick="viewStudentProfile(${student.id})">
+                    <div class="student-header">
+                        <div class="student-avatar">${student.avatar}</div>
+                        <div class="student-info">
+                            <h3>${student.name}</h3>
+                            <p>${student.course}</p>
+                        </div>
+                    </div>
+                    <div class="student-details">
+                        <div class="detail-item">
+                            <i class="fas fa-university"></i>
+                            <span>${student.institution}</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-calendar"></i>
+                            <span>${student.year}</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>${student.city}</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Active ${student.lastActive}</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-users"></i>
+                            <span>${student.studyGroups.length} study groups</span>
+                        </div>
+                    </div>
+                    <div class="student-actions">
+                        <button class="btn btn-primary" onclick="event.stopPropagation(); connectWithStudent(${student.id})">
+                            <i class="fas fa-user-plus"></i> Connect
+                        </button>
+                        <button class="btn btn-secondary" onclick="event.stopPropagation(); messageStudent(${student.id})">
+                            <i class="fas fa-envelope"></i> Message
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function searchStudents() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const institutionFilter = document.getElementById('institutionFilter').value;
+            const courseFilter = document.getElementById('courseFilter').value;
+            const yearFilter = document.getElementById('yearFilter').value;
+
+            filteredStudents = mockStudents.filter(student => {
+                const matchesSearch = !searchTerm || 
+                    student.name.toLowerCase().includes(searchTerm) ||
+                    student.institution.toLowerCase().includes(searchTerm) ||
+                    student.course.toLowerCase().includes(searchTerm);
+
+                const matchesInstitution = !institutionFilter || 
+                    student.institution.toLowerCase().replace(/\s+/g, '-') === institutionFilter;
+
+                const matchesCourse = !courseFilter || 
+                    student.course.toLowerCase().includes(courseFilter.replace('-', ' '));
+
+                const matchesYear = !yearFilter || 
+                    student.year.includes(yearFilter);
+
+                return matchesSearch && matchesInstitution && matchesCourse && matchesYear;
+            });
+
+            displayStudents(filteredStudents);
+            showNotification(`Found ${filteredStudents.length} students`, 'info');
+        }
+
+        function connectWithStudent(studentId) {
+            const student = mockStudents.find(s => s.id === studentId);
+            showNotification(`Connection request sent to ${student.name}!`, 'success');
+        }
+
+        function messageStudent(studentId) {
+            const student = mockStudents.find(s => s.id === studentId);
+            showNotification(`Opening chat with ${student.name}...`, 'info');
+        }
+
+        function viewStudentProfile(studentId) {
+            const student = mockStudents.find(s => s.id === studentId);
+            showNotification(`Viewing ${student.name}'s profile...`, 'info');
+        }
+
+        // Authentication Functions
+        function openLoginModal() {
+            window.location.href = 'login.html';
+        }
+
+        function openSignupModal() {
+            window.location.href = 'signup.html';
+        }
+
+        function logout() {
+            localStorage.removeItem('studymate_user');
+            showNotification('Logged out successfully!', 'success');
+            setTimeout(() => {
+                window.location.href = 'home.html';
+            }, 1500);
+        }
+
+        function updateAuthUI() {
+            const user = JSON.parse(localStorage.getItem('studymate_user'));
+            const authDiv = document.getElementById('navAuth');
+            
+            if (user) {
+                authDiv.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <img src="https://via.placeholder.com/40" alt="Profile" style="width: 40px; height: 40px; border-radius: 50%;">
+                        <span style="font-weight: 600; color: var(--text-primary);">${user.name}</span>
+                        <button onclick="logout()" style="background: var(--error-color); color: white; border: none; padding: 0.5rem 1rem; border-radius: 20px; cursor: pointer; font-weight: 600;">Logout</button>
+                    </div>
+                `;
+            }
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'success' ? 'var(--success-color)' : type === 'error' ? 'var(--error-color)' : 'var(--primary-color)'};
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: 8px;
+                box-shadow: var(--shadow);
+                z-index: 3000;
+                transition: var(--transition);
+                transform: translateX(100%);
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    if (document.body.contains(notification)) {
+                        document.body.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            updateAuthUI();
+            displayStudents(mockStudents);
+            
+            // Add event listeners for filters
+            document.getElementById('institutionFilter').addEventListener('change', searchStudents);
+            document.getElementById('courseFilter').addEventListener('change', searchStudents);
+            document.getElementById('yearFilter').addEventListener('change', searchStudents);
+            document.getElementById('searchInput').addEventListener('input', searchStudents);
+        });
+    </script>
+
+    <!-- W3Schools style Footer -->
+    <footer style="background: #282A35; color: white; padding: 40px 20px; margin-top: 50px;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-bottom: 30px;">
+                <!-- About Section -->
+                <div>
+                    <h3 style="color: white; margin-bottom: 15px; font-size: 1.2rem;">StudyMate Community</h3>
+                    <p style="color: #cccccc; line-height: 1.6; margin-bottom: 15px;">
+                        Connect with fellow learners, share knowledge, and grow together in our vibrant learning community.
+                        Join thousands of students and educators worldwide.
+                    </p>
+                    <div style="display: flex; gap: 10px;">
+                        <a href="#" style="color: #04AA6D; font-size: 1.2rem; text-decoration: none;"><i class="fab fa-facebook"></i></a>
+                        <a href="#" style="color: #04AA6D; font-size: 1.2rem; text-decoration: none;"><i class="fab fa-twitter"></i></a>
+                        <a href="#" style="color: #04AA6D; font-size: 1.2rem; text-decoration: none;"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" style="color: #04AA6D; font-size: 1.2rem; text-decoration: none;"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+
+                <!-- Community Links -->
+                <div>
+                    <h3 style="color: white; margin-bottom: 15px; font-size: 1.2rem;">Community</h3>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 8px;"><a href="#discussions" style="color: #cccccc; text-decoration: none;">Discussions</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#study-groups" style="color: #cccccc; text-decoration: none;">Study Groups</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#events" style="color: #cccccc; text-decoration: none;">Events</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#mentorship" style="color: #cccccc; text-decoration: none;">Mentorship</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#achievements" style="color: #cccccc; text-decoration: none;">Achievements</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#leaderboard" style="color: #cccccc; text-decoration: none;">Leaderboard</a></li>
+                    </ul>
+                </div>
+
+                <!-- Resources -->
+                <div>
+                    <h3 style="color: white; margin-bottom: 15px; font-size: 1.2rem;">Resources</h3>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 8px;"><a href="#study-materials" style="color: #cccccc; text-decoration: none;">Study Materials</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#practice-tests" style="color: #cccccc; text-decoration: none;">Practice Tests</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#video-tutorials" style="color: #cccccc; text-decoration: none;">Video Tutorials</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#notes-sharing" style="color: #cccccc; text-decoration: none;">Notes Sharing</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#project-collaboration" style="color: #cccccc; text-decoration: none;">Project Collaboration</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#career-guidance" style="color: #cccccc; text-decoration: none;">Career Guidance</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h3 style="color: white; margin-bottom: 15px; font-size: 1.2rem;">Connect With Us</h3>
+                    <div style="color: #cccccc; line-height: 1.8;">
+                        <p style="margin-bottom: 10px;">
+                            <i class="fas fa-envelope" style="color: #04AA6D; margin-right: 8px;"></i>
+                            <a href="mailto:community@studymate.com" style="color: #cccccc; text-decoration: none;">community@studymate.com</a>
+                        </p>
+                        <p style="margin-bottom: 10px;">
+                            <i class="fas fa-users" style="color: #04AA6D; margin-right: 8px;"></i>
+                            Join our Discord Server
+                        </p>
+                        <p style="margin-bottom: 10px;">
+                            <i class="fas fa-calendar" style="color: #04AA6D; margin-right: 8px;"></i>
+                            Weekly Study Sessions
+                        </p>
+                        <p style="margin-bottom: 15px;">
+                            <i class="fas fa-globe" style="color: #04AA6D; margin-right: 8px;"></i>
+                            Global Learning Community
+                        </p>
+                        <a href="contact.html" style="background: #04AA6D; color: white; padding: 8px 16px; text-decoration: none; border-radius: 4px; display: inline-block;">
+                            Join Community
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div style="border-top: 1px solid #444; padding-top: 20px; text-align: center;">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+                    <p style="color: #cccccc; margin: 0;">
+                        &copy; 2024 StudyMate Community. All rights reserved. Made with ❤️ by
+                        <span style="color: #04AA6D; font-weight: 600;">Vinish, Sarmithaa & Sai Krishnan</span>
+                    </p>
+                    <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                        <a href="#community-guidelines" style="color: #cccccc; text-decoration: none; font-size: 14px;">Community Guidelines</a>
+                        <a href="#code-of-conduct" style="color: #cccccc; text-decoration: none; font-size: 14px;">Code of Conduct</a>
+                        <a href="#report" style="color: #cccccc; text-decoration: none; font-size: 14px;">Report Issue</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

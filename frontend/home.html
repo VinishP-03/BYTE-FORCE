@@ -1,0 +1,2868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyMate - AI-Powered Learning Platform</title>
+
+    <!-- PWA Meta Tags -->
+    <meta name="description" content="Your intelligent study companion with AI-powered features, PDF analysis, and interactive learning tools.">
+    <meta name="theme-color" content="#ff6b35">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="StudyMate">
+    <meta name="msapplication-TileColor" content="#ff6b35">
+    <meta name="msapplication-config" content="/browserconfig.xml">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+
+    <!-- Favicon and Icons -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNCIgZmlsbD0iI2ZmNmIzNSIvPgo8cGF0aCBkPSJNMTYgOEMxMi42ODYzIDggMTAgMTAuNjg2MyAxMCAxNFYxOEMxMCAxOS4xMDQ2IDEwLjg5NTQgMjAgMTIgMjBIMjBDMjEuMTA0NiAyMCAyMiAxOS4xMDQ2IDIyIDE4VjE0QzIyIDEwLjY4NjMgMTkuMzEzNyA4IDE2IDhaIiBmaWxsPSJ3aGl0ZSIvPgo8Y2lyY2xlIGN4PSIxNiIgY3k9IjEyIiByPSIyIiBmaWxsPSIjZmY2YjM1Ii8+Cjwvc3ZnPg==">
+    <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgdmlld0JveD0iMCAwIDE4MCAxODAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxODAiIGhlaWdodD0iMTgwIiByeD0iMjAiIGZpbGw9IiNmZjZiMzUiLz4KPHBhdGggZD0iTTkwIDQ1Qzc2LjE5MjkgNDUgNjUgNTYuMTkyOSA2NSA3MFY5NUM2NSAxMDguODA3IDc2LjE5MjkgMTIwIDkwIDEyMEMxMDMuODA3IDEyMCAxMTUgMTA4LjgwNyAxMTUgOTVWNzBDMTE1IDU2LjE5MjkgMTAzLjgwNyA0NSA5MCA0NVoiIGZpbGw9IndoaXRlIi8+CjxjaXJjbGUgY3g9IjkwIiBjeT0iNjUiIHI9IjEwIiBmaWxsPSIjZmY2YjM1Ii8+Cjwvc3ZnPg==">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* W3Schools inspired color scheme */
+            --primary-color: #04AA6D;
+            --primary-dark: #059862;
+            --secondary-color: #FFC107;
+            --accent-color: #2196F3;
+            --success-color: #4CAF50;
+            --warning-color: #FF9800;
+            --error-color: #f44336;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f1f1f1;
+            --bg-tertiary: #e7e9eb;
+            --text-primary: #000000;
+            --text-secondary: #757575;
+            --border-color: #cccccc;
+            --border-radius: 4px;
+            --shadow: 0 2px 4px rgba(0,0,0,0.1);
+            --transition: all 0.2s ease;
+            --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Dark theme variables */
+        [data-theme="dark"] {
+            --primary-color: #04AA6D;
+            --primary-dark: #059862;
+            --secondary-color: #FFC107;
+            --accent-color: #2196F3;
+            --success-color: #4CAF50;
+            --warning-color: #FF9800;
+            --error-color: #f44336;
+            --bg-primary: #282A35;
+            --bg-secondary: #1f2029;
+            --bg-tertiary: #16171d;
+            --text-primary: #ffffff;
+            --text-secondary: #96999c;
+            --border-color: #444444;
+            --border-radius: 4px;
+            --shadow: 0 2px 4px rgba(0,0,0,0.3);
+            --transition: all 0.2s ease;
+        }
+
+        /* Dark theme variables */
+        [data-theme="dark"] {
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #2d2d2d;
+            --bg-gradient: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.5;
+            color: var(--text-primary);
+            background: var(--bg-primary);
+            margin: 0;
+            padding: 0;
+            transition: var(--transition);
+        }
+
+        /* W3Schools style typography */
+        h1, h2, h3, h4, h5, h6 {
+            color: var(--text-primary);
+            font-weight: 400;
+            margin: 10px 0;
+            font-family: var(--font-family);
+        }
+
+        h1 { font-size: 2.5em; }
+        h2 { font-size: 2em; }
+        h3 { font-size: 1.5em; }
+
+        p {
+            color: var(--text-primary);
+            margin: 15px 0;
+            line-height: 1.5;
+        }
+
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--primary-dark);
+            text-decoration: underline;
+        }
+
+        /* W3Schools style navigation */
+        .navbar {
+            background: var(--primary-color);
+            padding: 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.16);
+            height: 50px;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            height: 50px;
+        }
+
+        .nav-logo {
+            background: var(--primary-dark);
+            color: white;
+            padding: 8px 16px;
+            font-size: 18px;
+            font-weight: normal;
+            text-decoration: none;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            box-sizing: border-box;
+        }
+
+        .nav-logo:hover {
+            background: #059862;
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            height: 50px;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            height: 50px;
+            box-sizing: border-box;
+            transition: background-color 0.3s;
+            font-size: 15px;
+        }
+
+        .nav-link:hover {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-link.active {
+            background: var(--primary-dark);
+        }
+
+        .nav-auth {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn-login, .btn-signup {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn-login {
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-signup {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            border: 2px solid transparent;
+        }
+
+        .btn-login:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-signup:hover {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
+        }
+
+        /* W3Schools style buttons */
+        .btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            border-radius: var(--border-radius);
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            color: white;
+            text-decoration: none;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+            padding: 11px 23px;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: var(--secondary-color);
+            color: black;
+        }
+
+        .btn-secondary:hover {
+            background: #e6ac00;
+            color: black;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: var(--transition);
+        }
+
+        .user-profile:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .profile-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--primary-color);
+            object-fit: cover;
+        }
+
+        .username {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+        }
+
+        .btn-logout {
+            background: linear-gradient(135deg, var(--error-color), #e74c3c);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .btn-logout:hover {
+            background: linear-gradient(135deg, #e74c3c, var(--error-color));
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        /* W3Schools style Hero Section */
+        .hero-section {
+            background: var(--primary-color);
+            color: white;
+            padding: 80px 0 60px 0;
+            margin-top: 50px;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .hero-content {
+            display: block;
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            font-weight: 400;
+            color: white;
+            margin: 0 0 20px 0;
+            line-height: 1.2;
+        }
+
+        .highlight {
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: white;
+            margin: 0 0 30px 0;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.5;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat {
+            text-align: center;
+            color: white;
+        }
+
+        .stat h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary-color);
+        }
+
+        /* Hero Image */
+        .hero-image {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .floating-cards {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .card {
+            position: absolute;
+            background: white;
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .card i {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .card-1 {
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .card-2 {
+            top: 20%;
+            right: 10%;
+            animation-delay: 1.5s;
+        }
+
+        .card-3 {
+            bottom: 30%;
+            left: 5%;
+            animation-delay: 3s;
+        }
+
+        .card-4 {
+            bottom: 10%;
+            right: 15%;
+            animation-delay: 4.5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-illustration {
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .hero-illustration i {
+            font-size: 8rem;
+            color: white;
+            opacity: 0.8;
+        }
+
+        /* Wave Animation */
+        .hero-wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+        }
+
+        .hero-wave svg {
+            position: relative;
+            display: block;
+            width: calc(100% + 1.3px);
+            height: 120px;
+        }
+
+        .hero-wave .shape-fill {
+            fill: var(--bg-primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2rem;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .floating-cards {
+                display: none;
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">
+                <i class="fas fa-graduation-cap" style="margin-right: 8px;"></i>
+                StudyMate
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="features.html" class="nav-link">Features</a></li>
+                <li><a href="#tutorials" class="nav-link">Tutorials</a></li>
+                <li><a href="#references" class="nav-link">References</a></li>
+                <li><a href="#exercises" class="nav-link">Exercises</a></li>
+                <li><a href="community.html" class="nav-link">Community</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-auth" id="navAuth">
+                <!-- Notification Icon (hidden by default) -->
+                <div class="notification-icon" onclick="toggleNotifications()" style="position: relative; margin-right: 1rem; cursor: pointer; display: none;" id="notificationIcon">
+                    <i class="fas fa-bell" style="font-size: 1.2rem; color: var(--text-primary); transition: var(--transition);"></i>
+                    <span class="notification-badge" id="notificationBadge" style="position: absolute; top: -8px; right: -8px; background: var(--error-color); color: white; border-radius: 50%; width: 18px; height: 18px; font-size: 0.7rem; display: flex; align-items: center; justify-content: center; display: none;">0</span>
+                </div>
+
+                <!-- Settings Icon (hidden by default) -->
+                <div class="settings-icon" onclick="openSettingsModal()" style="margin-right: 1rem; cursor: pointer; display: none;" id="settingsIcon">
+                    <i class="fas fa-cog" style="font-size: 1.2rem; color: var(--text-primary); transition: var(--transition);"></i>
+                </div>
+
+                <button class="btn-login" onclick="openLoginModal()" id="loginBtn">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                <button class="btn-signup" onclick="openSignupModal()" id="signupBtn">
+                    <i class="fas fa-user-plus"></i> Sign Up
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Learn <span class="highlight">AI-Powered</span> Programming</h1>
+                    <p>The world's largest AI-powered learning platform. Learn to code with StudyMate's intelligent tutorials, references, and exercises.</p>
+                    <div class="hero-buttons" style="margin-top: 30px;">
+                        <a href="features.html" class="btn">
+                            <i class="fas fa-play"></i>
+                            Start Learning
+                        </a>
+                        <a href="#" onclick="openChatGPTModal()" class="btn-secondary" style="margin-left: 10px;">
+                            <i class="fas fa-robot"></i>
+                            Try AI Tutor
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="floating-cards">
+                        <div class="card card-1">
+                            <i class="fas fa-file-pdf"></i>
+                            <span>PDF Analysis</span>
+                        </div>
+                        <div class="card card-2">
+                            <i class="fas fa-brain"></i>
+                            <span>Smart MCQs</span>
+                        </div>
+                        <div class="card card-3">
+                            <i class="fas fa-users"></i>
+                            <span>Community</span>
+                        </div>
+                        <div class="card card-4">
+                            <i class="fas fa-gamepad"></i>
+                            <span>Learning Games</span>
+                        </div>
+                    </div>
+                    <div class="hero-illustration">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-wave">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".25" class="shape-fill"></path>
+                <path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z" opacity=".5" class="shape-fill"></path>
+                <path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z" class="shape-fill"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- W3Schools style info bar -->
+    <div style="background: var(--bg-secondary); padding: 15px 0; text-align: center; border-bottom: 1px solid var(--border-color);">
+        <div style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+            <p style="margin: 0; color: var(--text-primary); font-size: 15px;">
+                <strong>New!</strong> AI-powered learning with PDF analysis, interactive quizzes, and personalized study plans.
+                <a href="features.html" style="color: var(--primary-color); margin-left: 10px; text-decoration: none;">Try it now →</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <section class="features-section" style="padding: 5rem 0; background: var(--bg-primary);">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+            <div class="section-header" style="text-align: center; margin-bottom: 50px;">
+                <h2 style="font-size: 2.5rem; font-weight: 400; color: var(--text-primary); margin-bottom: 20px;">
+                    Learn by Examples
+                </h2>
+                <p style="font-size: 1.1rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto;">
+                    With our "Try it Yourself" editor, you can edit code and view the result instantly
+                </p>
+            </div>
+
+            <!-- W3Schools style code example -->
+            <div style="background: var(--bg-secondary); border-left: 4px solid var(--primary-color); padding: 20px; margin-bottom: 40px; border-radius: var(--border-radius);">
+                <h3 style="color: var(--text-primary); margin-top: 0;">Example</h3>
+                <div style="background: #f1f1f1; border: 1px solid #ccc; padding: 15px; border-radius: var(--border-radius); font-family: 'Courier New', monospace; font-size: 14px; line-height: 1.5;">
+                    <div style="color: #008000;">// Upload a PDF and get instant AI analysis</div>
+                    <div style="color: #0000ff;">const</div> <span style="color: #000;">pdfAnalysis</span> = <span style="color: #0000ff;">await</span> <span style="color: #000;">studymate</span>.<span style="color: #000;">analyzePDF</span>(<span style="color: #a31515;">"my-textbook.pdf"</span>);<br>
+                    <div style="color: #0000ff;">console</div>.<span style="color: #000;">log</span>(<span style="color: #000;">pdfAnalysis</span>.<span style="color: #000;">keyTopics</span>); <span style="color: #008000;">// ["Machine Learning", "Neural Networks"]</span><br>
+                    <div style="color: #0000ff;">console</div>.<span style="color: #000;">log</span>(<span style="color: #000;">pdfAnalysis</span>.<span style="color: #000;">summary</span>); <span style="color: #008000;">// "This document covers..."</span>
+                </div>
+                <div style="text-align: center; margin-top: 15px;">
+                    <a href="features.html" class="btn" style="text-decoration: none;">Try it Yourself →</a>
+                </div>
+            </div>
+
+            <div class="features-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+                <!-- PDF Analyzer -->
+                <div class="feature-card" style="background: white; border-radius: var(--border-radius); padding: 2rem; box-shadow: var(--shadow); transition: var(--transition); cursor: pointer; position: relative; overflow: hidden;" onmouseover="this.style.transform='translateY(-10px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div class="feature-icon" style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; font-size: 2rem; color: white;">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; color: var(--text-primary);">AI PDF Analyzer</h3>
+                    <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1.5rem;">Upload your study materials and get instant AI-powered analysis with smart summaries, key insights, and personalized Q&A sessions.</p>
+                    <div class="feature-badge" style="position: absolute; top: 1rem; right: 1rem; background: var(--accent-color); color: white; padding: 0.25rem 0.75rem; border-radius: 15px; font-size: 0.8rem; font-weight: 600;">Most Popular</div>
+                </div>
+
+                <!-- Smart MCQ Generator -->
+                <div class="feature-card" style="background: white; border-radius: var(--border-radius); padding: 2rem; box-shadow: var(--shadow); transition: var(--transition); cursor: pointer;" onmouseover="this.style.transform='translateY(-10px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div class="feature-icon" style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--secondary-color), var(--accent-color)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; font-size: 2rem; color: white;">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; color: var(--text-primary);">Smart MCQ Generator</h3>
+                    <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1.5rem;">Generate intelligent multiple-choice questions from your uploaded PDFs and test your knowledge with instant scoring and detailed explanations.</p>
+                </div>
+
+                <!-- Study Planner -->
+                <div class="feature-card" style="background: white; border-radius: var(--border-radius); padding: 2rem; box-shadow: var(--shadow); transition: var(--transition); cursor: pointer;" onmouseover="this.style.transform='translateY(-10px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div class="feature-icon" style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--accent-color), var(--success-color)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; font-size: 2rem; color: white;">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; color: var(--text-primary);">Smart Study Planner</h3>
+                    <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1.5rem;">Organize your study schedule with AI-powered task management, goal tracking, and progress monitoring with rewards system.</p>
+                </div>
+
+                <!-- Learning Games -->
+                <div class="feature-card" style="background: white; border-radius: var(--border-radius); padding: 2rem; box-shadow: var(--shadow); transition: var(--transition); cursor: pointer; position: relative;" onmouseover="this.style.transform='translateY(-10px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div class="feature-icon" style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--success-color), var(--warning-color)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; font-size: 2rem; color: white;">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; color: var(--text-primary);">Interactive Learning Games</h3>
+                    <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1.5rem;">Play engaging educational games generated from your uploaded content including word match, quick quiz, and memory cards.</p>
+                    <div class="feature-badge" style="position: absolute; top: 1rem; right: 1rem; background: var(--success-color); color: white; padding: 0.25rem 0.75rem; border-radius: 15px; font-size: 0.8rem; font-weight: 600;">New</div>
+                </div>
+
+                <!-- Student Community -->
+                <div class="feature-card" style="background: white; border-radius: var(--border-radius); padding: 2rem; box-shadow: var(--shadow); transition: var(--transition); cursor: pointer;" onmouseover="this.style.transform='translateY(-10px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div class="feature-icon" style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--warning-color), var(--primary-color)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; font-size: 2rem; color: white;">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; color: var(--text-primary);">Student Community</h3>
+                    <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1.5rem;">Connect with students from your college or school, join study groups, share resources, and collaborate on projects.</p>
+                </div>
+
+                <!-- AI Chatbot -->
+                <div class="feature-card" style="background: white; border-radius: var(--border-radius); padding: 2rem; box-shadow: var(--shadow); transition: var(--transition); cursor: pointer;" onmouseover="this.style.transform='translateY(-10px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div class="feature-icon" style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--primary-color), var(--accent-color)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; font-size: 2rem; color: white;">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; color: var(--text-primary);">24/7 AI Assistant</h3>
+                    <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1.5rem;">Get instant help with your doubts through our intelligent chatbot that provides personalized learning assistance anytime.</p>
+                </div>
+            </div>
+
+
+        </div>
+    </section>
+
+    <!-- Why Choose StudyMate Section -->
+    <section style="padding: 5rem 0; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+            <div style="text-align: center; margin-bottom: 4rem;">
+                <h2 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem;">
+                    Why Choose <span style="background: linear-gradient(45deg, var(--secondary-color), var(--accent-color)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">StudyMate?</span>
+                </h2>
+                <p style="font-size: 1.2rem; opacity: 0.9; max-width: 600px; margin: 0 auto;">
+                    Experience the future of education with our cutting-edge AI technology
+                </p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                <div style="text-align: center; padding: 2rem;">
+                    <div style="width: 80px; height: 80px; background: rgba(255, 255, 255, 0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 2rem; backdrop-filter: blur(10px);">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 style="margin-bottom: 1rem; font-size: 1.3rem;">AI-Powered Learning</h3>
+                    <p style="opacity: 0.9; line-height: 1.6;">Advanced artificial intelligence analyzes your study materials and creates personalized learning experiences</p>
+                </div>
+
+                <div style="text-align: center; padding: 2rem;">
+                    <div style="width: 80px; height: 80px; background: rgba(255, 255, 255, 0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 2rem; backdrop-filter: blur(10px);">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 style="margin-bottom: 1rem; font-size: 1.3rem;">Real-Time Progress</h3>
+                    <p style="opacity: 0.9; line-height: 1.6;">Track your learning progress with detailed analytics and performance insights</p>
+                </div>
+
+                <div style="text-align: center; padding: 2rem;">
+                    <div style="width: 80px; height: 80px; background: rgba(255, 255, 255, 0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 2rem; backdrop-filter: blur(10px);">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 style="margin-bottom: 1rem; font-size: 1.3rem;">Community Learning</h3>
+                    <p style="opacity: 0.9; line-height: 1.6;">Connect with students from your institution and learn together in study groups</p>
+                </div>
+
+                <div style="text-align: center; padding: 2rem;">
+                    <div style="width: 80px; height: 80px; background: rgba(255, 255, 255, 0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 2rem; backdrop-filter: blur(10px);">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 style="margin-bottom: 1rem; font-size: 1.3rem;">Mobile Responsive</h3>
+                    <p style="opacity: 0.9; line-height: 1.6;">Study anywhere, anytime with our fully responsive design that works on all devices</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Competitive Exams Section -->
+    <section style="padding: 5rem 0; background: var(--bg-primary);">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+            <div style="text-align: center; margin-bottom: 4rem;">
+                <h2 style="font-size: 2.5rem; font-weight: 800; color: var(--primary-color); margin-bottom: 1rem;">
+                    Competitive Exam <span class="highlight">Registration</span>
+                </h2>
+                <p style="font-size: 1.2rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto;">
+                    Quick access to major competitive examination registration portals
+                </p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+                <div onclick="openExamPortal('upsc')" style="background: white; border-radius: var(--border-radius); padding: 1.5rem; box-shadow: var(--shadow); transition: var(--transition); cursor: pointer; text-align: center;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #e74c3c, #c0392b); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: white; font-weight: bold;">UPSC</div>
+                    <h4 style="margin-bottom: 0.5rem; color: var(--text-primary);">UPSC</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Civil Services Examination</p>
+                </div>
+
+                <div onclick="openExamPortal('tnpsc')" style="background: white; border-radius: var(--border-radius); padding: 1.5rem; box-shadow: var(--shadow); transition: var(--transition); cursor: pointer; text-align: center;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #3498db, #2980b9); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: white; font-weight: bold;">TNPSC</div>
+                    <h4 style="margin-bottom: 0.5rem; color: var(--text-primary);">TNPSC</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Tamil Nadu Public Service</p>
+                </div>
+
+                <div onclick="openExamPortal('gate')" style="background: white; border-radius: var(--border-radius); padding: 1.5rem; box-shadow: var(--shadow); transition: var(--transition); cursor: pointer; text-align: center;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #9b59b6, #8e44ad); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: white; font-weight: bold;">GATE</div>
+                    <h4 style="margin-bottom: 0.5rem; color: var(--text-primary);">GATE</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Graduate Aptitude Test</p>
+                </div>
+
+                <div onclick="openExamPortal('neet')" style="background: white; border-radius: var(--border-radius); padding: 1.5rem; box-shadow: var(--shadow); transition: var(--transition); cursor: pointer; text-align: center;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #27ae60, #229954); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: white; font-weight: bold;">NEET</div>
+                    <h4 style="margin-bottom: 0.5rem; color: var(--text-primary);">NEET</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Medical Entrance Exam</p>
+                </div>
+
+                <div onclick="openExamPortal('jee')" style="background: white; border-radius: var(--border-radius); padding: 1.5rem; box-shadow: var(--shadow); transition: var(--transition); cursor: pointer; text-align: center;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #f39c12, #e67e22); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: white; font-weight: bold;">JEE</div>
+                    <h4 style="margin-bottom: 0.5rem; color: var(--text-primary);">JEE</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Engineering Entrance</p>
+                </div>
+
+                <div onclick="openExamPortal('nda')" style="background: white; border-radius: var(--border-radius); padding: 1.5rem; box-shadow: var(--shadow); transition: var(--transition); cursor: pointer; text-align: center;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #34495e, #2c3e50); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: white; font-weight: bold;">NDA</div>
+                    <h4 style="margin-bottom: 0.5rem; color: var(--text-primary);">NDA</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">National Defence Academy</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- School Students Section -->
+    <section style="padding: 5rem 0; background: var(--bg-secondary);">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+            <div style="text-align: center; margin-bottom: 4rem;">
+                <h2 style="font-size: 2.5rem; font-weight: 800; color: var(--primary-color); margin-bottom: 1rem;">
+                    Special Features for <span class="highlight">School Students</span>
+                </h2>
+                <p style="font-size: 1.2rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto;">
+                    Age-appropriate learning tools designed specifically for school students
+                </p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                <div onclick="openSchoolFeature('ncert')" style="background: white; border-radius: var(--border-radius); padding: 2rem; box-shadow: var(--shadow); transition: var(--transition); cursor: pointer;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--success-color), #81c784); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; font-size: 2rem; color: white;">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-primary);">NCERT Solutions</h3>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">Complete solutions for all NCERT textbooks from Class 1-12 with step-by-step explanations</p>
+                </div>
+
+                <div onclick="openSchoolFeature('interactive')" style="background: white; border-radius: var(--border-radius); padding: 2rem; box-shadow: var(--shadow); transition: var(--transition); cursor: pointer;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--accent-color), #64b5f6); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; font-size: 2rem; color: white;">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-primary);">Interactive Lessons</h3>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">Engaging video lessons with animations, examples, and interactive quizzes for better understanding</p>
+                </div>
+
+                <div onclick="openSchoolFeature('achievements')" style="background: white; border-radius: var(--border-radius); padding: 2rem; box-shadow: var(--shadow); transition: var(--transition); cursor: pointer;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--warning-color), #ffb74d); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; font-size: 2rem; color: white;">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-primary);">Achievement System</h3>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">Earn badges, certificates, and rewards for completing lessons, quizzes, and reaching milestones</p>
+                </div>
+            </div>
+
+
+        </div>
+    </section>
+
+    <!-- ChatGPT-Style AI Assistant -->
+    <div id="chatbotWidget" style="position: fixed; bottom: 20px; right: 20px; z-index: 1000;">
+        <div id="chatbotButton" onclick="openChatGPTModal()" style="width: 70px; height: 70px; background: linear-gradient(135deg, #10a37f, #0d8f6b); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 8px 32px rgba(16, 163, 127, 0.3); transition: all 0.3s ease; color: white; font-size: 1.8rem; border: 3px solid rgba(255,255,255,0.2);">
+            <i class="fas fa-brain"></i>
+        </div>
+    </div>
+
+    <!-- ChatGPT Modal -->
+    <div id="chatGPTModal" class="hidden" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 2000; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(5px);">
+        <div style="width: 90%; max-width: 900px; height: 85%; background: #343541; border-radius: 12px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.5);">
+            <div style="background: #202123; color: white; padding: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #444654;">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #10a37f, #0d8f6b); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div>
+                        <h3 style="margin: 0; font-size: 1.3rem; font-weight: 600;">StudyMate AI Assistant</h3>
+                        <p style="margin: 0; font-size: 0.9rem; opacity: 0.7;">Your Learning Companion</p>
+                    </div>
+                </div>
+                <button onclick="closeChatGPTModal()" style="background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; padding: 0.5rem; border-radius: 6px; transition: all 0.3s ease;">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="chatGPTMessages" style="flex: 1; overflow-y: auto; padding: 0; background: #343541;">
+                <div style="padding: 2rem; text-align: center; color: #8e8ea0;">
+                    <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #10a37f, #0d8f6b); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 2rem; color: white;">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h2 style="color: white; margin-bottom: 1rem;">Welcome to StudyMate AI</h2>
+                    <p style="max-width: 500px; margin: 0 auto; line-height: 1.6;">I'm your intelligent study companion powered by advanced AI. I can help you with academic questions, explain concepts, provide study tips, and guide you through StudyMate's features. How can I help you today?</p>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+                        <button onclick="sendQuickMessage('What is StudyMate?')" class="quick-message-btn" style="background: #444654; color: white; border: 1px solid #565869; padding: 1rem; border-radius: 8px; cursor: pointer; transition: all 0.3s ease; text-align: left;">
+                            <i class="fas fa-question-circle" style="margin-right: 0.5rem; color: #10a37f;"></i>
+                            What is StudyMate?
+                        </button>
+                        <button onclick="sendQuickMessage('How do I upload a PDF?')" class="quick-message-btn" style="background: #444654; color: white; border: 1px solid #565869; padding: 1rem; border-radius: 8px; cursor: pointer; transition: all 0.3s ease; text-align: left;">
+                            <i class="fas fa-file-pdf" style="margin-right: 0.5rem; color: #10a37f;"></i>
+                            How to upload PDF?
+                        </button>
+                        <button onclick="sendQuickMessage('Explain photosynthesis')" class="quick-message-btn" style="background: #444654; color: white; border: 1px solid #565869; padding: 1rem; border-radius: 8px; cursor: pointer; transition: all 0.3s ease; text-align: left;">
+                            <i class="fas fa-leaf" style="margin-right: 0.5rem; color: #10a37f;"></i>
+                            Explain photosynthesis
+                        </button>
+                        <button onclick="sendQuickMessage('Study tips for exams')" class="quick-message-btn" style="background: #444654; color: white; border: 1px solid #565869; padding: 1rem; border-radius: 8px; cursor: pointer; transition: all 0.3s ease; text-align: left;">
+                            <i class="fas fa-graduation-cap" style="margin-right: 0.5rem; color: #10a37f;"></i>
+                            Study tips for exams
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div style="background: #40414f; padding: 1.5rem 2rem; border-top: 1px solid #444654;">
+                <div style="display: flex; align-items: end; gap: 1rem; max-width: 800px; margin: 0 auto;">
+                    <div style="flex: 1; position: relative;">
+                        <textarea id="chatGPTInput" placeholder="Ask me about StudyMate features..." style="width: 100%; min-height: 50px; max-height: 120px; padding: 1rem 3rem 1rem 1rem; background: #40414f; border: 1px solid #565869; border-radius: 12px; color: white; font-size: 1rem; font-family: inherit; resize: none; outline: none;" onkeydown="handleChatKeydown(event)" oninput="adjustTextareaHeight(this)"></textarea>
+                        <button id="sendButton" onclick="sendChatGPTMessage()" disabled style="position: absolute; right: 8px; bottom: 8px; width: 35px; height: 35px; background: #565869; border: none; border-radius: 6px; color: white; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-paper-plane" style="font-size: 0.9rem;"></i>
+                        </button>
+                    </div>
+
+                    <!-- Voice Input Button -->
+                    <button id="voiceButton" onclick="toggleVoiceInput()" style="background: #ff6b35; color: white; border: none; padding: 12px; border-radius: 12px; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; width: 50px; height: 50px;" title="Voice Input">
+                        <i class="fas fa-microphone" id="voiceIcon"></i>
+                    </button>
+
+                    <!-- Advanced AI Features Button -->
+                    <button onclick="openAdvancedAIFeatures()" style="background: #667eea; color: white; border: none; padding: 12px; border-radius: 12px; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; width: 50px; height: 50px;" title="Advanced AI Features">
+                        <i class="fas fa-magic"></i>
+                    </button>
+
+                    <!-- Gamification Button -->
+                    <button onclick="openGamificationPanel()" style="background: #f093fb; color: white; border: none; padding: 12px; border-radius: 12px; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; width: 50px; height: 50px;" title="Achievements & Progress">
+                        <i class="fas fa-trophy"></i>
+                    </button>
+                </div>
+
+                <!-- Voice Status Indicator -->
+                <div id="voiceStatus" class="hidden" style="text-align: center; margin-top: 1rem; padding: 0.5rem; background: rgba(255, 107, 53, 0.1); border-radius: 8px; color: #ff6b35; max-width: 800px; margin: 1rem auto 0 auto;">
+                    <i class="fas fa-microphone-alt"></i> <span id="voiceStatusText">Listening...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal hidden" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 3000; display: flex; align-items: center; justify-content: center;">
+        <div class="modal-content" style="background: var(--bg-primary); border-radius: 15px; padding: 2rem; width: 90%; max-width: 500px; max-height: 80vh; overflow-y: auto;">
+            <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h2 style="color: var(--text-primary); margin: 0;">Settings</h2>
+                <button onclick="closeSettingsModal()" style="background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-primary);">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="settings-content">
+                <!-- Theme Settings -->
+                <div class="setting-group" style="margin-bottom: 2rem;">
+                    <h3 style="color: var(--text-primary); margin-bottom: 1rem;">Appearance</h3>
+                    <div class="setting-item" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <label style="color: var(--text-primary);">Theme</label>
+                        <select id="themeSelect" onchange="changeTheme()" style="padding: 0.5rem; border-radius: 8px; border: 1px solid #ddd; background: var(--bg-secondary); color: var(--text-primary);">
+                            <option value="light">Light</option>
+                            <option value="dark">Dark</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Notification Settings -->
+                <div class="setting-group" style="margin-bottom: 2rem;">
+                    <h3 style="color: var(--text-primary); margin-bottom: 1rem;">Notifications</h3>
+                    <div class="setting-item" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <label style="color: var(--text-primary);">Enable Notifications</label>
+                        <input type="checkbox" id="notificationsToggle" onchange="toggleNotificationSetting()" style="transform: scale(1.2);">
+                    </div>
+                    <div class="setting-item" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <label style="color: var(--text-primary);">Sound Notifications</label>
+                        <input type="checkbox" id="soundToggle" onchange="toggleSoundSetting()" style="transform: scale(1.2);">
+                    </div>
+                </div>
+
+                <div class="modal-actions" style="display: flex; gap: 1rem; justify-content: flex-end;">
+                    <button onclick="resetSettings()" class="btn-outline" style="padding: 0.75rem 1.5rem; background: none; border: 2px solid var(--primary-color); color: var(--primary-color); border-radius: 8px; cursor: pointer;">Reset</button>
+                    <button onclick="saveSettings()" class="btn-primary" style="padding: 0.75rem 1.5rem; background: var(--primary-color); color: white; border: none; border-radius: 8px; cursor: pointer;">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifications Panel -->
+    <div id="notificationsPanel" class="hidden" style="position: fixed; top: 80px; right: 20px; width: 350px; max-height: 500px; background: var(--bg-primary); border-radius: 15px; box-shadow: var(--shadow); z-index: 2000; overflow: hidden; border: 1px solid #ddd;">
+        <div class="notifications-header" style="background: var(--primary-color); color: white; padding: 1rem; display: flex; justify-content: space-between; align-items: center;">
+            <h3 style="margin: 0;">Notifications</h3>
+            <div style="display: flex; gap: 0.5rem;">
+                <button onclick="markAllNotificationsRead()" style="background: none; border: none; color: white; cursor: pointer;" title="Mark all as read">
+                    <i class="fas fa-check-double"></i>
+                </button>
+                <button onclick="closeNotifications()" style="background: none; border: none; color: white; cursor: pointer;">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+        <div class="notifications-content" id="notificationsContent" style="max-height: 400px; overflow-y: auto;">
+            <div class="no-notifications" style="padding: 2rem; text-align: center; color: var(--text-secondary);">
+                <i class="fas fa-bell-slash" style="font-size: 2rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+                <p>No notifications yet</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function getStarted() {
+            // Check if user is already logged in
+            const user = localStorage.getItem('studymate_user');
+            if (user) {
+                window.location.href = 'features.html';
+            } else {
+                // Open attractive login modal instead of redirecting
+                openAdvancedLoginModal();
+            }
+        }
+
+        function openAdvancedLoginModal() {
+            const modal = document.createElement('div');
+            modal.id = 'advancedLoginModal';
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.8);
+                z-index: 3000;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                backdrop-filter: blur(5px);
+                animation: fadeIn 0.3s ease;
+            `;
+
+            modal.innerHTML = `
+                <div style="background: white; border-radius: 20px; width: 90%; max-width: 800px; max-height: 90vh; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; box-shadow: 0 20px 60px rgba(0,0,0,0.3); animation: slideIn 0.4s ease;">
+                    <div style="background: var(--bg-gradient); padding: 3rem; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: white; position: relative; overflow: hidden;">
+                        <div style="position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%); animation: float 6s ease-in-out infinite;"></div>
+                        <h1 style="font-size: 2.5rem; font-weight: 700; margin-bottom: 1rem; z-index: 2; position: relative;">Welcome to StudyMate</h1>
+                        <p style="font-size: 1.1rem; opacity: 0.9; line-height: 1.6; z-index: 2; position: relative; margin-bottom: 2rem;">Join thousands of students learning smarter with AI</p>
+                        <div style="z-index: 2; position: relative;">
+                            <div style="display: flex; align-items: center; gap: 10px; margin: 10px 0; opacity: 0.9;">
+                                <i class="fas fa-brain"></i>
+                                <span>AI-Powered Learning</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 10px; margin: 10px 0; opacity: 0.9;">
+                                <i class="fas fa-file-pdf"></i>
+                                <span>Smart PDF Analysis</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 10px; margin: 10px 0; opacity: 0.9;">
+                                <i class="fas fa-gamepad"></i>
+                                <span>Interactive Games</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="padding: 3rem; display: flex; flex-direction: column; justify-content: center;">
+                        <div style="display: flex; margin-bottom: 2rem; background: #f8f9fa; border-radius: 10px; padding: 5px;">
+                            <div class="auth-tab active" onclick="switchAuthTab('login')" style="flex: 1; padding: 12px; text-align: center; border-radius: 8px; cursor: pointer; font-weight: 500; background: var(--primary-color); color: white;">Login</div>
+                            <div class="auth-tab" onclick="switchAuthTab('signup')" style="flex: 1; padding: 12px; text-align: center; border-radius: 8px; cursor: pointer; font-weight: 500; color: #7f8c8d;">Sign Up</div>
+                        </div>
+
+                        <!-- Login Form -->
+                        <form class="auth-form active" id="modalLoginForm" onsubmit="handleModalLogin(event)" style="display: block;">
+                            <div style="margin-bottom: 1.5rem;">
+                                <label style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: #2c3e50;">Email Address</label>
+                                <input type="email" id="modalLoginEmail" required style="width: 100%; padding: 12px 15px; border: 2px solid #e1e5e9; border-radius: 10px; font-size: 1rem;">
+                            </div>
+                            <div style="margin-bottom: 1.5rem;">
+                                <label style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: #2c3e50;">Password</label>
+                                <input type="password" id="modalLoginPassword" required style="width: 100%; padding: 12px 15px; border: 2px solid #e1e5e9; border-radius: 10px; font-size: 1rem;">
+                            </div>
+                            <button type="submit" style="width: 100%; padding: 12px; border: none; border-radius: 10px; font-size: 1rem; font-weight: 600; cursor: pointer; margin-bottom: 1rem; background: var(--primary-color); color: white; transition: all 0.3s ease;">
+                                <i class="fas fa-sign-in-alt"></i> Login
+                            </button>
+
+                            <div style="text-align: center; margin: 1.5rem 0; position: relative; color: #7f8c8d;">
+                                <span style="background: white; padding: 0 15px;">or</span>
+                                <div style="position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: #e1e5e9; z-index: -1;"></div>
+                            </div>
+
+                            <button type="button" onclick="loginWithGoogleModal()" style="width: 100%; padding: 12px; border: none; border-radius: 10px; font-size: 1rem; font-weight: 600; cursor: pointer; margin-bottom: 1rem; background: #4285f4; color: white; display: flex; align-items: center; justify-content: center; gap: 10px; transition: all 0.3s ease;">
+                                <i class="fab fa-google"></i> Continue with Google
+                            </button>
+                        </form>
+
+                        <!-- Sign Up Form -->
+                        <form class="auth-form" id="modalSignupForm" onsubmit="handleModalSignup(event)" style="display: none;">
+                            <div style="margin-bottom: 1.5rem;">
+                                <label style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: #2c3e50;">Full Name</label>
+                                <input type="text" id="modalSignupName" required style="width: 100%; padding: 12px 15px; border: 2px solid #e1e5e9; border-radius: 10px; font-size: 1rem;">
+                            </div>
+                            <div style="margin-bottom: 1.5rem;">
+                                <label style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: #2c3e50;">Email Address</label>
+                                <input type="email" id="modalSignupEmail" required style="width: 100%; padding: 12px 15px; border: 2px solid #e1e5e9; border-radius: 10px; font-size: 1rem;">
+                            </div>
+                            <div style="margin-bottom: 1.5rem;">
+                                <label style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: #2c3e50;">Password</label>
+                                <input type="password" id="modalSignupPassword" required minlength="6" style="width: 100%; padding: 12px 15px; border: 2px solid #e1e5e9; border-radius: 10px; font-size: 1rem;">
+                            </div>
+                            <button type="submit" style="width: 100%; padding: 12px; border: none; border-radius: 10px; font-size: 1rem; font-weight: 600; cursor: pointer; margin-bottom: 1rem; background: var(--primary-color); color: white; transition: all 0.3s ease;">
+                                <i class="fas fa-user-plus"></i> Create Account
+                            </button>
+
+                            <div style="text-align: center; margin: 1.5rem 0; position: relative; color: #7f8c8d;">
+                                <span style="background: white; padding: 0 15px;">or</span>
+                                <div style="position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: #e1e5e9; z-index: -1;"></div>
+                            </div>
+
+                            <button type="button" onclick="signupWithGoogleModal()" style="width: 100%; padding: 12px; border: none; border-radius: 10px; font-size: 1rem; font-weight: 600; cursor: pointer; margin-bottom: 1rem; background: #4285f4; color: white; display: flex; align-items: center; justify-content: center; gap: 10px; transition: all 0.3s ease;">
+                                <i class="fab fa-google"></i> Sign up with Google
+                            </button>
+                        </form>
+
+                        <button onclick="closeAdvancedLoginModal()" style="position: absolute; top: 15px; right: 15px; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #7f8c8d; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 50%; transition: all 0.3s ease;">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            document.body.appendChild(modal);
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAdvancedLoginModal() {
+            const modal = document.getElementById('advancedLoginModal');
+            if (modal) {
+                modal.style.animation = 'fadeOut 0.3s ease';
+                setTimeout(() => {
+                    document.body.removeChild(modal);
+                    document.body.style.overflow = 'auto';
+                }, 300);
+            }
+        }
+
+        function switchAuthTab(tab) {
+            const tabs = document.querySelectorAll('.auth-tab');
+            const forms = document.querySelectorAll('.auth-form');
+
+            tabs.forEach(t => {
+                t.classList.remove('active');
+                t.style.background = 'transparent';
+                t.style.color = '#7f8c8d';
+            });
+
+            forms.forEach(f => f.style.display = 'none');
+
+            event.target.classList.add('active');
+            event.target.style.background = 'var(--primary-color)';
+            event.target.style.color = 'white';
+
+            document.getElementById('modal' + tab.charAt(0).toUpperCase() + tab.slice(1) + 'Form').style.display = 'block';
+        }
+
+        function startYourJourney() {
+            // Check if user is already logged in
+            const user = localStorage.getItem('studymate_user');
+            if (user) {
+                window.location.href = 'features.html';
+            } else {
+                window.location.href = 'signup.html';
+            }
+        }
+
+        function learnMore() {
+            // Scroll to features section
+            document.querySelector('.features-section').scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Competitive exam portal functions
+        function openExamPortal(exam) {
+            const examUrls = {
+                'upsc': 'https://www.upsc.gov.in/',
+                'tnpsc': 'https://www.tnpsc.gov.in/',
+                'gate': 'https://gate.iitm.ac.in/',
+                'neet': 'https://neet.nta.nic.in/',
+                'jee': 'https://jeemain.nta.nic.in/',
+                'nda': 'https://www.upsc.gov.in/examinations/active-examinations/national-defence-academy-naval-academy-examination-i'
+            };
+
+            const url = examUrls[exam];
+            if (url) {
+                window.open(url, '_blank');
+                showNotification(`Opening ${exam.toUpperCase()} registration portal...`, 'info');
+            }
+        }
+
+        // School features functions
+        function openSchoolFeature(feature) {
+            const user = localStorage.getItem('studymate_user');
+            if (!user) {
+                showNotification('Please login to access school features', 'info');
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 2000);
+                return;
+            }
+
+            switch(feature) {
+                case 'ncert':
+                    showNotification('NCERT Solutions feature coming soon!', 'info');
+                    break;
+                case 'interactive':
+                    showNotification('Interactive Lessons feature coming soon!', 'info');
+                    break;
+                case 'achievements':
+                    showNotification('Achievement System feature coming soon!', 'info');
+                    break;
+            }
+        }
+
+        function openLoginModal() {
+            window.location.href = 'login.html';
+        }
+
+        function openSignupModal() {
+            window.location.href = 'signup.html';
+        }
+
+        function logout() {
+            localStorage.removeItem('studymate_user');
+            showNotification('Logged out successfully!', 'success');
+            updateAuthUI();
+        }
+
+        function updateAuthUI() {
+            const user = JSON.parse(localStorage.getItem('studymate_user'));
+            const authDiv = document.getElementById('navAuth');
+
+            if (user) {
+                authDiv.innerHTML = `
+                    <div class="user-profile" onclick="openProfile()">
+                        <img src="${user.profilePhoto || 'https://via.placeholder.com/40'}" alt="Profile" class="profile-img">
+                        <span class="username">${user.name}</span>
+                        <button class="btn-logout" onclick="event.stopPropagation(); logout()">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                `;
+            } else {
+                authDiv.innerHTML = `
+                    <button class="btn-login" onclick="openLoginModal()">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                    <button class="btn-signup" onclick="openSignupModal()">
+                        <i class="fas fa-user-plus"></i> Sign Up
+                    </button>
+                `;
+            }
+        }
+
+        function openProfile() {
+            window.location.href = 'profile.html';
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'success' ? 'var(--success-color)' : type === 'error' ? 'var(--error-color)' : 'var(--primary-color)'};
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: 8px;
+                box-shadow: var(--shadow);
+                z-index: 3000;
+                transition: var(--transition);
+                transform: translateX(100%);
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    if (document.body.contains(notification)) {
+                        document.body.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+
+
+        // ChatGPT-Style Modal Functions
+        let conversationHistory = [];
+        let isTyping = false;
+
+        function openChatGPTModal() {
+            document.getElementById('chatGPTModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            document.getElementById('chatGPTInput').focus();
+        }
+
+        function closeChatGPTModal() {
+            document.getElementById('chatGPTModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function handleChatKeydown(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                sendChatGPTMessage();
+            }
+        }
+
+        function adjustTextareaHeight(textarea) {
+            const sendButton = document.getElementById('sendButton');
+            const hasContent = textarea.value.trim().length > 0;
+
+            sendButton.disabled = !hasContent;
+            sendButton.style.background = hasContent ? '#10a37f' : '#565869';
+            sendButton.style.cursor = hasContent ? 'pointer' : 'not-allowed';
+
+            textarea.style.height = 'auto';
+            textarea.style.height = Math.min(textarea.scrollHeight, 120) + 'px';
+        }
+
+        function sendChatGPTMessage() {
+            const input = document.getElementById('chatGPTInput');
+            const message = input.value.trim();
+
+            if (!message || isTyping) return;
+
+            sendMessage(message);
+        }
+
+        function sendQuickMessage(message) {
+            sendMessage(message);
+        }
+
+        function sendMessage(message) {
+            addChatGPTMessage(message, true);
+            conversationHistory.push({ role: 'user', content: message });
+
+            const input = document.getElementById('chatGPTInput');
+            input.value = '';
+            adjustTextareaHeight(input);
+
+            isTyping = true;
+            showTypingIndicator();
+
+            const context = {
+                hasUploadedPDF: false,
+                pdfTopics: [],
+                userScore: 0,
+                conversationHistory: conversationHistory.slice(-10),
+                page: 'home'
+            };
+
+            fetch('/api/chatbot/message', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    message: message,
+                    context: context
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                hideTypingIndicator();
+                isTyping = false;
+                typeAIResponse(data.response);
+                conversationHistory.push({ role: 'assistant', content: data.response });
+            })
+            .catch(error => {
+                hideTypingIndicator();
+                isTyping = false;
+                console.error('ChatGPT error:', error);
+                addChatGPTMessage('I apologize, but I encountered an error. Please try again.', false);
+            });
+        }
+
+        function addChatGPTMessage(message, isUser) {
+            const messagesContainer = document.getElementById('chatGPTMessages');
+
+            const welcomeMsg = messagesContainer.querySelector('[style*="padding: 2rem; text-align: center"]');
+            if (welcomeMsg) {
+                welcomeMsg.remove();
+            }
+
+            const messageDiv = document.createElement('div');
+            messageDiv.style.cssText = `
+                padding: 1.5rem 2rem;
+                border-bottom: 1px solid #444654;
+                display: flex;
+                gap: 1rem;
+                align-items: flex-start;
+                background: ${isUser ? '#343541' : '#444654'};
+                animation: fadeInUp 0.3s ease;
+            `;
+
+            const avatar = document.createElement('div');
+            avatar.style.cssText = `
+                width: 35px;
+                height: 35px;
+                border-radius: 6px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1rem;
+                flex-shrink: 0;
+                ${isUser ?
+                    'background: #5436da; color: white;' :
+                    'background: linear-gradient(135deg, #10a37f, #0d8f6b); color: white;'
+                }
+            `;
+            avatar.innerHTML = isUser ? '<i class="fas fa-user"></i>' : '<i class="fas fa-brain"></i>';
+
+            const content = document.createElement('div');
+            content.style.cssText = `
+                flex: 1;
+                color: white;
+                line-height: 1.6;
+                font-size: 1rem;
+                word-wrap: break-word;
+                white-space: pre-wrap;
+            `;
+            content.textContent = message;
+
+            messageDiv.appendChild(avatar);
+            messageDiv.appendChild(content);
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            const messagesContainer = document.getElementById('chatGPTMessages');
+
+            const typingDiv = document.createElement('div');
+            typingDiv.id = 'typingIndicator';
+            typingDiv.style.cssText = `
+                padding: 1.5rem 2rem;
+                border-bottom: 1px solid #444654;
+                display: flex;
+                gap: 1rem;
+                align-items: flex-start;
+                background: #444654;
+            `;
+
+            const avatar = document.createElement('div');
+            avatar.style.cssText = `
+                width: 35px;
+                height: 35px;
+                border-radius: 6px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1rem;
+                background: linear-gradient(135deg, #10a37f, #0d8f6b);
+                color: white;
+            `;
+            avatar.innerHTML = '<i class="fas fa-brain"></i>';
+
+            const content = document.createElement('div');
+            content.style.cssText = `
+                flex: 1;
+                color: #8e8ea0;
+                line-height: 1.6;
+                font-size: 1rem;
+                font-style: italic;
+            `;
+            content.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <span>StudyMate AI is thinking</span>
+                    <div style="display: flex; gap: 2px;">
+                        <div style="width: 4px; height: 4px; background: #8e8ea0; border-radius: 50%; animation: pulse 1.5s infinite;"></div>
+                        <div style="width: 4px; height: 4px; background: #8e8ea0; border-radius: 50%; animation: pulse 1.5s infinite 0.2s;"></div>
+                        <div style="width: 4px; height: 4px; background: #8e8ea0; border-radius: 50%; animation: pulse 1.5s infinite 0.4s;"></div>
+                    </div>
+                </div>
+            `;
+
+            typingDiv.appendChild(avatar);
+            typingDiv.appendChild(content);
+            messagesContainer.appendChild(typingDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function hideTypingIndicator() {
+            const typingIndicator = document.getElementById('typingIndicator');
+            if (typingIndicator) {
+                typingIndicator.remove();
+            }
+        }
+
+        function typeAIResponse(message) {
+            const messagesContainer = document.getElementById('chatGPTMessages');
+
+            const messageDiv = document.createElement('div');
+            messageDiv.style.cssText = `
+                padding: 1.5rem 2rem;
+                border-bottom: 1px solid #444654;
+                display: flex;
+                gap: 1rem;
+                align-items: flex-start;
+                background: #444654;
+                animation: fadeInUp 0.3s ease;
+            `;
+
+            const avatar = document.createElement('div');
+            avatar.style.cssText = `
+                width: 35px;
+                height: 35px;
+                border-radius: 6px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1rem;
+                background: linear-gradient(135deg, #10a37f, #0d8f6b);
+                color: white;
+                flex-shrink: 0;
+            `;
+            avatar.innerHTML = '<i class="fas fa-brain"></i>';
+
+            const content = document.createElement('div');
+            content.style.cssText = `
+                flex: 1;
+                color: white;
+                line-height: 1.6;
+                font-size: 1rem;
+                word-wrap: break-word;
+                white-space: pre-wrap;
+            `;
+
+            messageDiv.appendChild(avatar);
+            messageDiv.appendChild(content);
+            messagesContainer.appendChild(messageDiv);
+
+            let i = 0;
+            const typeInterval = setInterval(() => {
+                content.textContent = message.substring(0, i);
+                i++;
+
+                if (i > message.length) {
+                    clearInterval(typeInterval);
+                }
+
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }, 20);
+        }
+
+        // Add CSS animations
+        const chatGPTStyle = document.createElement('style');
+        chatGPTStyle.textContent = `
+            @keyframes fadeInUp {
+                from { opacity: 0; transform: translateY(20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+
+            @keyframes pulse {
+                0%, 100% { opacity: 0.4; }
+                50% { opacity: 1; }
+            }
+
+            #chatbotButton:hover {
+                transform: scale(1.1) !important;
+                box-shadow: 0 12px 40px rgba(16, 163, 127, 0.4) !important;
+            }
+
+            .quick-message-btn:hover {
+                background: #565869 !important;
+                border-color: #10a37f !important;
+                transform: translateY(-2px);
+            }
+        `;
+        document.head.appendChild(chatGPTStyle);
+
+        // Settings and Notifications Functions
+        let currentUser = null;
+        let userSettings = {
+            theme: 'light',
+            notifications: true,
+            soundEnabled: true,
+            autoSave: true
+        };
+
+        function openSettingsModal() {
+            document.getElementById('settingsModal').classList.remove('hidden');
+            loadCurrentSettings();
+        }
+
+        function closeSettingsModal() {
+            document.getElementById('settingsModal').classList.add('hidden');
+        }
+
+        function loadCurrentSettings() {
+            const settings = JSON.parse(localStorage.getItem('studymate_settings')) || userSettings;
+            document.getElementById('themeSelect').value = settings.theme;
+            document.getElementById('notificationsToggle').checked = settings.notifications;
+            document.getElementById('soundToggle').checked = settings.soundEnabled;
+            document.getElementById('autoSaveToggle').checked = settings.autoSave;
+        }
+
+        function changeTheme() {
+            const theme = document.getElementById('themeSelect').value;
+            document.documentElement.setAttribute('data-theme', theme);
+            userSettings.theme = theme;
+        }
+
+        function toggleNotificationSetting() {
+            userSettings.notifications = document.getElementById('notificationsToggle').checked;
+        }
+
+        function toggleSoundSetting() {
+            userSettings.soundEnabled = document.getElementById('soundToggle').checked;
+        }
+
+        function toggleAutoSaveSetting() {
+            userSettings.autoSave = document.getElementById('autoSaveToggle').checked;
+        }
+
+        function saveSettings() {
+            localStorage.setItem('studymate_settings', JSON.stringify(userSettings));
+
+            if (currentUser) {
+                fetch('/api/settings', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer ' + currentUser.token,
+                        'user-id': currentUser.userId
+                    },
+                    body: JSON.stringify({ settings: userSettings })
+                });
+            }
+
+            showNotification('Settings saved successfully!', 'success');
+            closeSettingsModal();
+        }
+
+        function resetSettings() {
+            userSettings = {
+                theme: 'light',
+                notifications: true,
+                soundEnabled: true,
+                autoSave: true
+            };
+            document.documentElement.setAttribute('data-theme', 'light');
+            loadCurrentSettings();
+        }
+
+        // Notification Functions
+        let notifications = [];
+
+        function toggleNotifications() {
+            const panel = document.getElementById('notificationsPanel');
+            if (panel.classList.contains('hidden')) {
+                panel.classList.remove('hidden');
+                loadNotifications();
+            } else {
+                panel.classList.add('hidden');
+            }
+        }
+
+        function closeNotifications() {
+            document.getElementById('notificationsPanel').classList.add('hidden');
+        }
+
+        function loadNotifications() {
+            if (!currentUser) return;
+
+            fetch('/api/notifications', {
+                headers: {
+                    'Authorization': 'Bearer ' + currentUser.token,
+                    'user-id': currentUser.userId
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    displayNotifications(data.notifications);
+                    updateNotificationBadge(data.notifications);
+                }
+            });
+        }
+
+        function displayNotifications(notificationList) {
+            const content = document.getElementById('notificationsContent');
+
+            if (notificationList.length === 0) {
+                content.innerHTML = `
+                    <div class="no-notifications" style="padding: 2rem; text-align: center; color: var(--text-secondary);">
+                        <i class="fas fa-bell-slash" style="font-size: 2rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+                        <p>No notifications yet</p>
+                    </div>
+                `;
+                return;
+            }
+
+            content.innerHTML = notificationList.map(notification => `
+                <div class="notification-item" style="padding: 1rem; border-bottom: 1px solid #eee; ${!notification.read ? 'background: #f8f9fa;' : ''}" onclick="markNotificationRead(${notification.id})">
+                    <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
+                        <div class="notification-icon" style="width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: ${getNotificationColor(notification.type)}; color: white;">
+                            <i class="fas ${getNotificationIcon(notification.type)}"></i>
+                        </div>
+                        <div style="flex: 1;">
+                            <h4 style="margin: 0 0 0.25rem 0; color: var(--text-primary); font-size: 0.9rem;">${notification.title}</h4>
+                            <p style="margin: 0 0 0.5rem 0; color: var(--text-secondary); font-size: 0.8rem; line-height: 1.4;">${notification.message}</p>
+                            <span style="font-size: 0.7rem; color: var(--text-secondary);">${formatTime(notification.timestamp)}</span>
+                        </div>
+                        ${!notification.read ? '<div style="width: 8px; height: 8px; background: var(--primary-color); border-radius: 50%;"></div>' : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getNotificationColor(type) {
+            switch(type) {
+                case 'success': return 'var(--success-color)';
+                case 'warning': return 'var(--warning-color)';
+                case 'error': return 'var(--error-color)';
+                default: return 'var(--accent-color)';
+            }
+        }
+
+        function getNotificationIcon(type) {
+            switch(type) {
+                case 'success': return 'fa-check';
+                case 'warning': return 'fa-exclamation-triangle';
+                case 'error': return 'fa-times';
+                default: return 'fa-info';
+            }
+        }
+
+        function formatTime(timestamp) {
+            const date = new Date(timestamp);
+            const now = new Date();
+            const diff = now - date;
+
+            if (diff < 60000) return 'Just now';
+            if (diff < 3600000) return Math.floor(diff / 60000) + 'm ago';
+            if (diff < 86400000) return Math.floor(diff / 3600000) + 'h ago';
+            return Math.floor(diff / 86400000) + 'd ago';
+        }
+
+        function updateNotificationBadge(notificationList) {
+            const badge = document.getElementById('notificationBadge');
+            const unreadCount = notificationList.filter(n => !n.read).length;
+
+            if (unreadCount > 0) {
+                badge.textContent = unreadCount > 99 ? '99+' : unreadCount;
+                badge.style.display = 'flex';
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+
+        function markNotificationRead(notificationId) {
+            if (!currentUser) return;
+
+            fetch('/api/notifications/mark-read', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + currentUser.token,
+                    'user-id': currentUser.userId
+                },
+                body: JSON.stringify({ notificationId })
+            })
+            .then(() => loadNotifications());
+        }
+
+        function markAllNotificationsRead() {
+            if (!currentUser) return;
+
+            fetch('/api/notifications/mark-all-read', {
+                method: 'POST',
+                headers: {
+                    'Authorization': 'Bearer ' + currentUser.token,
+                    'user-id': currentUser.userId
+                }
+            })
+            .then(() => loadNotifications());
+        }
+
+        function showNotification(message, type = 'info') {
+            // Create toast notification
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: ${getNotificationColor(type)};
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: 8px;
+                box-shadow: var(--shadow);
+                z-index: 4000;
+                animation: slideInRight 0.3s ease;
+            `;
+            toast.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fas ${getNotificationIcon(type)}"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.animation = 'slideOutRight 0.3s ease';
+                setTimeout(() => document.body.removeChild(toast), 300);
+            }, 3000);
+        }
+
+        // Authentication Functions
+        function openLoginModal() {
+            // For demo purposes, simulate login
+            const email = prompt('Enter your email:');
+            const password = prompt('Enter your password:');
+
+            if (email && password) {
+                login(email, password);
+            }
+        }
+
+        function openSignupModal() {
+            // For demo purposes, simulate signup
+            const name = prompt('Enter your name:');
+            const email = prompt('Enter your email:');
+            const password = prompt('Enter your password:');
+
+            if (name && email && password) {
+                signup(name, email, password);
+            }
+        }
+
+        function login(email, password) {
+            fetch('/api/auth/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    currentUser = data;
+                    localStorage.setItem('studymate_user', JSON.stringify(data));
+                    updateAuthUI();
+                    showNotification('Login successful!', 'success');
+                    loadNotifications();
+                } else {
+                    showNotification('Login failed: ' + data.error, 'error');
+                }
+            });
+        }
+
+        function signup(name, email, password) {
+            fetch('/api/auth/signup', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, email, password })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    currentUser = data;
+                    localStorage.setItem('studymate_user', JSON.stringify(data));
+                    updateAuthUI();
+                    showNotification('Account created successfully!', 'success');
+                    loadNotifications();
+                } else {
+                    showNotification('Signup failed: ' + data.error, 'error');
+                }
+            });
+        }
+
+        function logout() {
+            if (currentUser) {
+                fetch('/api/auth/logout', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': 'Bearer ' + currentUser.token,
+                        'user-id': currentUser.userId
+                    }
+                });
+            }
+
+            currentUser = null;
+            localStorage.removeItem('studymate_user');
+            updateAuthUI();
+            showNotification('Logged out successfully!', 'info');
+        }
+
+        function updateAuthUI() {
+            const user = JSON.parse(localStorage.getItem('studymate_user'));
+            const navAuth = document.getElementById('navAuth');
+            const notificationIcon = document.getElementById('notificationIcon');
+            const settingsIcon = document.getElementById('settingsIcon');
+            const loginBtn = document.getElementById('loginBtn');
+            const signupBtn = document.getElementById('signupBtn');
+
+            if (user) {
+                currentUser = user;
+                notificationIcon.style.display = 'block';
+                settingsIcon.style.display = 'block';
+                loginBtn.style.display = 'none';
+                signupBtn.style.display = 'none';
+
+                // Add user profile
+                const userProfile = document.createElement('div');
+                userProfile.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <span style="color: var(--text-primary);">Welcome, ${user.userId.split('@')[0]}!</span>
+                        <button onclick="logout()" class="btn-outline" style="padding: 0.5rem 1rem;">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                `;
+                navAuth.appendChild(userProfile);
+
+                loadNotifications();
+            } else {
+                notificationIcon.style.display = 'none';
+                settingsIcon.style.display = 'none';
+                loginBtn.style.display = 'inline-block';
+                signupBtn.style.display = 'inline-block';
+            }
+        }
+
+        // Modal Authentication Functions
+        function handleModalLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('modalLoginEmail').value;
+            const password = document.getElementById('modalLoginPassword').value;
+
+            showNotification('Logging in...', 'info');
+
+            fetch('/api/auth/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    localStorage.setItem('studymate_user', JSON.stringify(data));
+                    showNotification('Login successful! Welcome to StudyMate!', 'success');
+
+                    // Send welcome email
+                    sendWelcomeEmail(data.userId, data.name || email.split('@')[0]);
+
+                    closeAdvancedLoginModal();
+                    setTimeout(() => {
+                        window.location.href = 'features.html';
+                    }, 1500);
+                } else {
+                    showNotification('Login failed: ' + (data.error || 'Invalid credentials'), 'error');
+                }
+            })
+            .catch(error => {
+                console.error('Login error:', error);
+                showNotification('Login failed. Please try again.', 'error');
+            });
+        }
+
+        function handleModalSignup(event) {
+            event.preventDefault();
+            const name = document.getElementById('modalSignupName').value;
+            const email = document.getElementById('modalSignupEmail').value;
+            const password = document.getElementById('modalSignupPassword').value;
+
+            showNotification('Creating account...', 'info');
+
+            fetch('/api/auth/signup', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, email, password })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    localStorage.setItem('studymate_user', JSON.stringify(data));
+                    showNotification('Account created successfully! Welcome to StudyMate!', 'success');
+
+                    // Send welcome email
+                    sendWelcomeEmail(data.userId, name);
+
+                    closeAdvancedLoginModal();
+                    setTimeout(() => {
+                        window.location.href = 'features.html';
+                    }, 1500);
+                } else {
+                    showNotification('Signup failed: ' + (data.error || 'Please try again'), 'error');
+                }
+            })
+            .catch(error => {
+                console.error('Signup error:', error);
+                showNotification('Signup failed. Please try again.', 'error');
+            });
+        }
+
+        function loginWithGoogleModal() {
+            showNotification('Google login will be available soon!', 'info');
+            // TODO: Implement Google OAuth
+        }
+
+        function signupWithGoogleModal() {
+            showNotification('Google signup will be available soon!', 'info');
+            // TODO: Implement Google OAuth
+        }
+
+        function sendWelcomeEmail(email, name) {
+            fetch('/api/send-welcome-email', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, name })
+            })
+            .catch(error => console.log('Email notification failed:', error));
+        }
+
+        // Advanced AI Features
+        let isListening = false;
+        let recognition = null;
+
+        // Initialize Speech Recognition
+        function initSpeechRecognition() {
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                recognition = new SpeechRecognition();
+                recognition.continuous = false;
+                recognition.interimResults = true;
+                recognition.lang = 'en-US';
+
+                recognition.onstart = function() {
+                    isListening = true;
+                    document.getElementById('voiceIcon').className = 'fas fa-stop';
+                    document.getElementById('voiceButton').style.background = '#e55a2b';
+                    document.getElementById('voiceStatus').classList.remove('hidden');
+                    document.getElementById('voiceStatusText').textContent = 'Listening...';
+                };
+
+                recognition.onresult = function(event) {
+                    let finalTranscript = '';
+                    for (let i = event.resultIndex; i < event.results.length; i++) {
+                        if (event.results[i].isFinal) {
+                            finalTranscript += event.results[i][0].transcript;
+                        }
+                    }
+                    if (finalTranscript) {
+                        document.getElementById('chatGPTInput').value = finalTranscript;
+                        adjustTextareaHeight(document.getElementById('chatGPTInput'));
+                    }
+                };
+
+                recognition.onend = function() {
+                    isListening = false;
+                    document.getElementById('voiceIcon').className = 'fas fa-microphone';
+                    document.getElementById('voiceButton').style.background = '#ff6b35';
+                    document.getElementById('voiceStatus').classList.add('hidden');
+                };
+
+                recognition.onerror = function(event) {
+                    console.error('Speech recognition error:', event.error);
+                    showNotification('Voice recognition error: ' + event.error, 'error');
+                    isListening = false;
+                    document.getElementById('voiceIcon').className = 'fas fa-microphone';
+                    document.getElementById('voiceButton').style.background = '#ff6b35';
+                    document.getElementById('voiceStatus').classList.add('hidden');
+                };
+            }
+        }
+
+        function toggleVoiceInput() {
+            if (!recognition) {
+                showNotification('Voice recognition not supported in this browser', 'error');
+                return;
+            }
+
+            if (isListening) {
+                recognition.stop();
+            } else {
+                recognition.start();
+            }
+        }
+
+        function openAdvancedAIFeatures() {
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.8);
+                z-index: 3000;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                backdrop-filter: blur(5px);
+                animation: fadeIn 0.3s ease;
+            `;
+
+            modal.innerHTML = `
+                <div style="background: white; border-radius: 20px; width: 90%; max-width: 900px; max-height: 90vh; overflow-y: auto; padding: 2rem; animation: slideIn 0.4s ease;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                        <h2 style="color: var(--primary-color); margin: 0;">🚀 Advanced AI Features</h2>
+                        <button onclick="closeAdvancedModal()" style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">×</button>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+                        <!-- Voice AI -->
+                        <div style="background: linear-gradient(135deg, #ff6b35, #e55a2b); color: white; padding: 2rem; border-radius: 15px; text-align: center;">
+                            <i class="fas fa-microphone-alt" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                            <h3>Voice AI Assistant</h3>
+                            <p>Talk to StudyMate using natural speech. Ask questions, get explanations, and learn hands-free.</p>
+                            <button onclick="startVoiceSession()" style="background: rgba(255,255,255,0.2); color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; cursor: pointer; margin-top: 1rem;">
+                                Start Voice Session
+                            </button>
+                        </div>
+
+                        <!-- Real-time Collaboration -->
+                        <div style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 2rem; border-radius: 15px; text-align: center;">
+                            <i class="fas fa-users" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                            <h3>Study Together</h3>
+                            <p>Collaborate with friends in real-time. Share notes, solve problems together, and learn as a team.</p>
+                            <button onclick="startCollaboration()" style="background: rgba(255,255,255,0.2); color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; cursor: pointer; margin-top: 1rem;">
+                                Start Collaboration
+                            </button>
+                        </div>
+
+                        <!-- Smart Analytics -->
+                        <div style="background: linear-gradient(135deg, #4ecdc4, #44a08d); color: white; padding: 2rem; border-radius: 15px; text-align: center;">
+                            <i class="fas fa-chart-line" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                            <h3>Learning Analytics</h3>
+                            <p>Get detailed insights into your learning patterns, strengths, and areas for improvement.</p>
+                            <button onclick="viewAnalytics()" style="background: rgba(255,255,255,0.2); color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; cursor: pointer; margin-top: 1rem;">
+                                View Analytics
+                            </button>
+                        </div>
+
+                        <!-- AI Tutor -->
+                        <div style="background: linear-gradient(135deg, #f093fb, #f5576c); color: white; padding: 2rem; border-radius: 15px; text-align: center;">
+                            <i class="fas fa-brain" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                            <h3>Personal AI Tutor</h3>
+                            <p>Get personalized learning paths, adaptive quizzes, and intelligent recommendations.</p>
+                            <button onclick="startPersonalTutor()" style="background: rgba(255,255,255,0.2); color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; cursor: pointer; margin-top: 1rem;">
+                                Start Tutoring
+                            </button>
+                        </div>
+
+                        <!-- Smart Notes -->
+                        <div style="background: linear-gradient(135deg, #96ceb4, #85c1a3); color: white; padding: 2rem; border-radius: 15px; text-align: center;">
+                            <i class="fas fa-sticky-note" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                            <h3>Smart Notes</h3>
+                            <p>AI-powered note-taking with automatic summarization, keyword extraction, and organization.</p>
+                            <button onclick="openSmartNotes()" style="background: rgba(255,255,255,0.2); color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; cursor: pointer; margin-top: 1rem;">
+                                Open Notes
+                            </button>
+                        </div>
+
+                        <!-- Language Learning -->
+                        <div style="background: linear-gradient(135deg, #feca57, #ff9ff3); color: white; padding: 2rem; border-radius: 15px; text-align: center;">
+                            <i class="fas fa-language" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                            <h3>Multi-Language Support</h3>
+                            <p>Learn in your preferred language with AI translation and multilingual explanations.</p>
+                            <button onclick="openLanguageSettings()" style="background: rgba(255,255,255,0.2); color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; cursor: pointer; margin-top: 1rem;">
+                                Language Settings
+                            </button>
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #eee;">
+                        <p style="color: var(--text-secondary); margin-bottom: 1rem;">🚀 More advanced features coming soon!</p>
+                        <button onclick="requestFeature()" style="background: var(--primary-color); color: white; padding: 1rem 2rem; border: none; border-radius: 10px; font-weight: 600; cursor: pointer;">
+                            Request a Feature
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            modal.onclick = (e) => {
+                if (e.target === modal) closeAdvancedModal();
+            };
+
+            window.closeAdvancedModal = () => {
+                document.body.removeChild(modal);
+            };
+
+            window.startVoiceSession = () => {
+                closeAdvancedModal();
+                toggleVoiceInput();
+                showNotification('Voice session started! Click the microphone to speak.', 'success');
+            };
+
+            window.startCollaboration = () => {
+                showNotification('Real-time collaboration coming soon! Share your session ID with friends.', 'info');
+            };
+
+            window.viewAnalytics = () => {
+                showNotification('Learning analytics dashboard coming soon! Track your progress and insights.', 'info');
+            };
+
+            window.startPersonalTutor = () => {
+                showNotification('Personal AI tutor mode activated! Ask me anything for personalized help.', 'success');
+            };
+
+            window.openSmartNotes = () => {
+                showNotification('Smart notes feature coming soon! AI-powered note-taking and organization.', 'info');
+            };
+
+            window.openLanguageSettings = () => {
+                showNotification('Multi-language support coming soon! Learn in your preferred language.', 'info');
+            };
+
+            window.requestFeature = () => {
+                const feature = prompt('What feature would you like to see in StudyMate?');
+                if (feature) {
+                    fetch('/api/send-suggestion', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            name: 'Anonymous User',
+                            email: 'feature-request@studymate.com',
+                            suggestion: feature,
+                            type: 'Feature Request'
+                        })
+                    });
+                    showNotification('Feature request sent! Thank you for your suggestion.', 'success');
+                }
+            };
+
+            document.body.appendChild(modal);
+        }
+
+        // Gamification System
+        let userStats = {
+            level: 1,
+            xp: 0,
+            streak: 0,
+            totalPoints: 0,
+            achievements: [],
+            lastActivity: null,
+            studyTime: 0,
+            pdfsAnalyzed: 0,
+            questionsAnswered: 0,
+            gamesPlayed: 0
+        };
+
+        // Load user stats from localStorage
+        function loadUserStats() {
+            const saved = localStorage.getItem('studymate_stats');
+            if (saved) {
+                userStats = { ...userStats, ...JSON.parse(saved) };
+            }
+            updateStreakStatus();
+        }
+
+        // Save user stats to localStorage
+        function saveUserStats() {
+            localStorage.setItem('studymate_stats', JSON.stringify(userStats));
+        }
+
+        // Award XP and check for level up
+        function awardXP(amount, activity) {
+            userStats.xp += amount;
+            userStats.totalPoints += amount;
+
+            // Check for level up
+            const newLevel = Math.floor(userStats.xp / 100) + 1;
+            if (newLevel > userStats.level) {
+                userStats.level = newLevel;
+                showLevelUpNotification(newLevel);
+            }
+
+            // Update activity stats
+            switch(activity) {
+                case 'pdf_upload':
+                    userStats.pdfsAnalyzed++;
+                    break;
+                case 'question_answered':
+                    userStats.questionsAnswered++;
+                    break;
+                case 'game_played':
+                    userStats.gamesPlayed++;
+                    break;
+            }
+
+            // Update streak
+            updateStreak();
+
+            // Check for achievements
+            checkAchievements();
+
+            saveUserStats();
+            showXPGain(amount, activity);
+        }
+
+        function updateStreak() {
+            const today = new Date().toDateString();
+            const lastActivity = userStats.lastActivity;
+
+            if (lastActivity) {
+                const lastDate = new Date(lastActivity).toDateString();
+                const yesterday = new Date(Date.now() - 86400000).toDateString();
+
+                if (lastDate === today) {
+                    // Already counted today
+                    return;
+                } else if (lastDate === yesterday) {
+                    // Consecutive day
+                    userStats.streak++;
+                } else {
+                    // Streak broken
+                    userStats.streak = 1;
+                }
+            } else {
+                userStats.streak = 1;
+            }
+
+            userStats.lastActivity = new Date().toISOString();
+        }
+
+        function updateStreakStatus() {
+            const today = new Date().toDateString();
+            const lastActivity = userStats.lastActivity;
+
+            if (lastActivity) {
+                const lastDate = new Date(lastActivity).toDateString();
+                const yesterday = new Date(Date.now() - 86400000).toDateString();
+
+                if (lastDate !== today && lastDate !== yesterday) {
+                    userStats.streak = 0;
+                }
+            }
+        }
+
+        function showXPGain(amount, activity) {
+            const xpNotification = document.createElement('div');
+            xpNotification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: linear-gradient(135deg, #f093fb, #f5576c);
+                color: white;
+                padding: 1rem;
+                border-radius: 10px;
+                z-index: 4000;
+                animation: bounceIn 0.5s ease;
+                box-shadow: 0 5px 15px rgba(240, 147, 251, 0.3);
+            `;
+
+            xpNotification.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fas fa-star" style="color: #feca57;"></i>
+                    <span>+${amount} XP</span>
+                    <small style="opacity: 0.8;">(${activity.replace('_', ' ')})</small>
+                </div>
+            `;
+
+            document.body.appendChild(xpNotification);
+
+            setTimeout(() => {
+                xpNotification.style.animation = 'fadeOut 0.3s ease';
+                setTimeout(() => {
+                    if (xpNotification.parentNode) {
+                        document.body.removeChild(xpNotification);
+                    }
+                }, 300);
+            }, 2000);
+        }
+
+        function showLevelUpNotification(level) {
+            const levelUpModal = document.createElement('div');
+            levelUpModal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.8);
+                z-index: 5000;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                animation: fadeIn 0.3s ease;
+            `;
+
+            levelUpModal.innerHTML = `
+                <div style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 3rem; border-radius: 20px; text-align: center; animation: bounceIn 0.5s ease;">
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">🎉</div>
+                    <h2 style="margin: 0 0 1rem 0; font-size: 2rem;">Level Up!</h2>
+                    <p style="margin: 0 0 2rem 0; font-size: 1.2rem;">You've reached Level ${level}!</p>
+                    <button onclick="closeLevelUpModal()" style="background: rgba(255,255,255,0.2); color: white; border: none; padding: 1rem 2rem; border-radius: 10px; cursor: pointer; font-weight: 600;">
+                        Awesome! 🚀
+                    </button>
+                </div>
+            `;
+
+            levelUpModal.onclick = (e) => {
+                if (e.target === levelUpModal) closeLevelUpModal();
+            };
+
+            window.closeLevelUpModal = () => {
+                document.body.removeChild(levelUpModal);
+            };
+
+            document.body.appendChild(levelUpModal);
+        }
+
+        function openGamificationPanel() {
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.8);
+                z-index: 3000;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                backdrop-filter: blur(5px);
+                animation: fadeIn 0.3s ease;
+            `;
+
+            const progressPercentage = ((userStats.xp % 100) / 100) * 100;
+            const nextLevelXP = userStats.level * 100;
+
+            modal.innerHTML = `
+                <div style="background: white; border-radius: 20px; width: 90%; max-width: 1000px; max-height: 90vh; overflow-y: auto; padding: 2rem; animation: slideIn 0.4s ease;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                        <h2 style="color: var(--primary-color); margin: 0;">🏆 Your Progress</h2>
+                        <button onclick="closeGamificationModal()" style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">×</button>
+                    </div>
+
+                    <!-- User Stats Overview -->
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                        <div style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 1.5rem; border-radius: 15px; text-align: center;">
+                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">⭐</div>
+                            <h3 style="margin: 0; font-size: 2rem;">${userStats.level}</h3>
+                            <p style="margin: 0.5rem 0 0 0; opacity: 0.9;">Level</p>
+                        </div>
+
+                        <div style="background: linear-gradient(135deg, #f093fb, #f5576c); color: white; padding: 1.5rem; border-radius: 15px; text-align: center;">
+                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">🔥</div>
+                            <h3 style="margin: 0; font-size: 2rem;">${userStats.streak}</h3>
+                            <p style="margin: 0.5rem 0 0 0; opacity: 0.9;">Day Streak</p>
+                        </div>
+
+                        <div style="background: linear-gradient(135deg, #4ecdc4, #44a08d); color: white; padding: 1.5rem; border-radius: 15px; text-align: center;">
+                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">💎</div>
+                            <h3 style="margin: 0; font-size: 2rem;">${userStats.totalPoints}</h3>
+                            <p style="margin: 0.5rem 0 0 0; opacity: 0.9;">Total XP</p>
+                        </div>
+
+                        <div style="background: linear-gradient(135deg, #96ceb4, #85c1a3); color: white; padding: 1.5rem; border-radius: 15px; text-align: center;">
+                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">🏅</div>
+                            <h3 style="margin: 0; font-size: 2rem;">${userStats.achievements.length}</h3>
+                            <p style="margin: 0.5rem 0 0 0; opacity: 0.9;">Achievements</p>
+                        </div>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 15px; margin-bottom: 2rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                            <span style="font-weight: 600;">Level ${userStats.level} Progress</span>
+                            <span style="color: var(--text-secondary);">${userStats.xp % 100}/${100} XP</span>
+                        </div>
+                        <div style="background: #e9ecef; height: 20px; border-radius: 10px; overflow: hidden;">
+                            <div style="background: linear-gradient(90deg, #667eea, #764ba2); height: 100%; width: ${progressPercentage}%; transition: width 0.3s ease;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Activity Stats -->
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+                        <div style="text-align: center; padding: 1rem; background: #f8f9fa; border-radius: 10px;">
+                            <div style="font-size: 1.5rem; color: #ff6b35;">📄</div>
+                            <div style="font-weight: 600; margin: 0.5rem 0;">${userStats.pdfsAnalyzed}</div>
+                            <div style="font-size: 0.9rem; color: var(--text-secondary);">PDFs Analyzed</div>
+                        </div>
+                        <div style="text-align: center; padding: 1rem; background: #f8f9fa; border-radius: 10px;">
+                            <div style="font-size: 1.5rem; color: #4ecdc4;">❓</div>
+                            <div style="font-weight: 600; margin: 0.5rem 0;">${userStats.questionsAnswered}</div>
+                            <div style="font-size: 0.9rem; color: var(--text-secondary);">Questions Answered</div>
+                        </div>
+                        <div style="text-align: center; padding: 1rem; background: #f8f9fa; border-radius: 10px;">
+                            <div style="font-size: 1.5rem; color: #f093fb;">🎮</div>
+                            <div style="font-weight: 600; margin: 0.5rem 0;">${userStats.gamesPlayed}</div>
+                            <div style="font-size: 0.9rem; color: var(--text-secondary);">Games Played</div>
+                        </div>
+                    </div>
+
+                    <!-- Achievements -->
+                    <div style="margin-bottom: 2rem;">
+                        <h3 style="color: var(--text-primary); margin-bottom: 1rem;">🏆 Achievements</h3>
+                        <div id="achievementsList" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+                            ${generateAchievementsList()}
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; padding-top: 2rem; border-top: 1px solid #eee;">
+                        <p style="color: var(--text-secondary); margin-bottom: 1rem;">Keep learning to unlock more achievements! 🚀</p>
+                        <button onclick="shareProgress()" style="background: var(--primary-color); color: white; padding: 1rem 2rem; border: none; border-radius: 10px; font-weight: 600; cursor: pointer; margin-right: 1rem;">
+                            Share Progress
+                        </button>
+                        <button onclick="resetProgress()" style="background: #6c757d; color: white; padding: 1rem 2rem; border: none; border-radius: 10px; font-weight: 600; cursor: pointer;">
+                            Reset Progress
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            modal.onclick = (e) => {
+                if (e.target === modal) closeGamificationModal();
+            };
+
+            window.closeGamificationModal = () => {
+                document.body.removeChild(modal);
+            };
+
+            window.shareProgress = () => {
+                const shareText = `🎓 I'm Level ${userStats.level} on StudyMate with a ${userStats.streak}-day streak! Join me in AI-powered learning! 🚀`;
+                if (navigator.share) {
+                    navigator.share({
+                        title: 'My StudyMate Progress',
+                        text: shareText,
+                        url: window.location.href
+                    });
+                } else {
+                    navigator.clipboard.writeText(shareText + ' ' + window.location.href);
+                    showNotification('Progress shared to clipboard!', 'success');
+                }
+            };
+
+            window.resetProgress = () => {
+                if (confirm('Are you sure you want to reset all your progress? This cannot be undone.')) {
+                    userStats = {
+                        level: 1,
+                        xp: 0,
+                        streak: 0,
+                        totalPoints: 0,
+                        achievements: [],
+                        lastActivity: null,
+                        studyTime: 0,
+                        pdfsAnalyzed: 0,
+                        questionsAnswered: 0,
+                        gamesPlayed: 0
+                    };
+                    saveUserStats();
+                    showNotification('Progress reset successfully!', 'info');
+                    closeGamificationModal();
+                }
+            };
+
+            document.body.appendChild(modal);
+        }
+
+        // Add CSS animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInRight {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+
+            @keyframes slideOutRight {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+
+            @keyframes fadeIn {
+                from { opacity: 0; }
+                to { opacity: 1; }
+            }
+
+            @keyframes fadeOut {
+                from { opacity: 1; }
+                to { opacity: 0; }
+            }
+
+            @keyframes slideIn {
+                from { opacity: 0; transform: translateY(30px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+
+            @keyframes float {
+                0%, 100% { transform: translateY(0px) rotate(0deg); }
+                50% { transform: translateY(-20px) rotate(180deg); }
+            }
+
+            @keyframes pulse {
+                0%, 100% { transform: scale(1); }
+                50% { transform: scale(1.05); }
+            }
+
+            @keyframes slideInUp {
+                from { transform: translateY(100%); opacity: 0; }
+                to { transform: translateY(0); opacity: 1; }
+            }
+
+            @keyframes slideOutDown {
+                from { transform: translateY(0); opacity: 1; }
+                to { transform: translateY(100%); opacity: 0; }
+            }
+
+            @keyframes slideInDown {
+                from { transform: translateY(-100%); opacity: 0; }
+                to { transform: translateY(0); opacity: 1; }
+            }
+
+            .voice-button-active {
+                animation: pulse 1s infinite;
+            }
+
+            /* PWA specific styles */
+            .pwa-mode {
+                padding-top: env(safe-area-inset-top);
+                padding-bottom: env(safe-area-inset-bottom);
+            }
+
+            @media (display-mode: standalone) {
+                body {
+                    user-select: none;
+                    -webkit-user-select: none;
+                }
+
+                .hero {
+                    padding-top: calc(2rem + env(safe-area-inset-top));
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // PWA Installation
+        let deferredPrompt;
+        let isInstalled = false;
+
+        // Register Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => {
+                        console.log('StudyMate: Service Worker registered successfully');
+
+                        // Check for updates
+                        registration.addEventListener('updatefound', () => {
+                            const newWorker = registration.installing;
+                            newWorker.addEventListener('statechange', () => {
+                                if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                                    showUpdateNotification();
+                                }
+                            });
+                        });
+                    })
+                    .catch(error => {
+                        console.log('StudyMate: Service Worker registration failed:', error);
+                    });
+            });
+        }
+
+        // Listen for install prompt
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            showInstallPrompt();
+        });
+
+        // Check if app is already installed
+        window.addEventListener('appinstalled', () => {
+            isInstalled = true;
+            hideInstallPrompt();
+            showNotification('StudyMate installed successfully! 🎉', 'success');
+        });
+
+        function showInstallPrompt() {
+            if (isInstalled) return;
+
+            const installBanner = document.createElement('div');
+            installBanner.id = 'installBanner';
+            installBanner.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                left: 20px;
+                right: 20px;
+                background: linear-gradient(135deg, #667eea, #764ba2);
+                color: white;
+                padding: 1rem;
+                border-radius: 15px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+                z-index: 2000;
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                animation: slideInUp 0.5s ease;
+                max-width: 500px;
+                margin: 0 auto;
+            `;
+
+            installBanner.innerHTML = `
+                <div style="flex: 1;">
+                    <h4 style="margin: 0 0 0.5rem 0; font-size: 1.1rem;">📱 Install StudyMate</h4>
+                    <p style="margin: 0; font-size: 0.9rem; opacity: 0.9;">Get the full app experience with offline access and faster loading!</p>
+                </div>
+                <div style="display: flex; gap: 0.5rem;">
+                    <button onclick="installApp()" style="background: rgba(255,255,255,0.2); color: white; border: none; padding: 0.75rem 1rem; border-radius: 8px; cursor: pointer; font-weight: 600;">
+                        Install
+                    </button>
+                    <button onclick="hideInstallPrompt()" style="background: rgba(255,255,255,0.1); color: white; border: none; padding: 0.75rem; border-radius: 8px; cursor: pointer;">
+                        ×
+                    </button>
+                </div>
+            `;
+
+            document.body.appendChild(installBanner);
+        }
+
+        function installApp() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    if (choiceResult.outcome === 'accepted') {
+                        console.log('User accepted the install prompt');
+                    }
+                    deferredPrompt = null;
+                    hideInstallPrompt();
+                });
+            }
+        }
+
+        function hideInstallPrompt() {
+            const banner = document.getElementById('installBanner');
+            if (banner) {
+                banner.style.animation = 'slideOutDown 0.3s ease';
+                setTimeout(() => {
+                    if (banner.parentNode) {
+                        banner.parentNode.removeChild(banner);
+                    }
+                }, 300);
+            }
+        }
+
+        function showUpdateNotification() {
+            const updateBanner = document.createElement('div');
+            updateBanner.style.cssText = `
+                position: fixed;
+                top: 20px;
+                left: 20px;
+                right: 20px;
+                background: #4ecdc4;
+                color: white;
+                padding: 1rem;
+                border-radius: 10px;
+                z-index: 2000;
+                text-align: center;
+                animation: slideInDown 0.5s ease;
+                max-width: 400px;
+                margin: 0 auto;
+            `;
+
+            updateBanner.innerHTML = `
+                <p style="margin: 0 0 1rem 0;">🔄 New version available!</p>
+                <button onclick="updateApp()" style="background: rgba(255,255,255,0.2); color: white; border: none; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer; margin-right: 0.5rem;">
+                    Update Now
+                </button>
+                <button onclick="this.parentNode.remove()" style="background: rgba(255,255,255,0.1); color: white; border: none; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer;">
+                    Later
+                </button>
+            `;
+
+            document.body.appendChild(updateBanner);
+        }
+
+        function updateApp() {
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.getRegistration().then(registration => {
+                    if (registration && registration.waiting) {
+                        registration.waiting.postMessage({ type: 'SKIP_WAITING' });
+                        window.location.reload();
+                    }
+                });
+            }
+        }
+
+        // Check authentication status on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateAuthUI();
+
+            // Load saved theme
+            const savedSettings = JSON.parse(localStorage.getItem('studymate_settings'));
+            if (savedSettings) {
+                userSettings = savedSettings;
+                document.documentElement.setAttribute('data-theme', savedSettings.theme);
+            }
+
+            // Initialize advanced AI features
+            initSpeechRecognition();
+
+            // Check if running as PWA
+            if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone) {
+                isInstalled = true;
+                document.body.classList.add('pwa-mode');
+                showNotification('Welcome to StudyMate App! 📱', 'success');
+            }
+
+            // Show welcome message with advanced features
+            setTimeout(() => {
+                if (!isInstalled) {
+                    showNotification('🚀 Try our new Voice AI and Advanced Features! Install the app for the best experience.', 'info');
+                } else {
+                    showNotification('🚀 Try our new Voice AI and Advanced Features! Click the magic button in the chat.', 'info');
+                }
+            }, 3000);
+        });
+    </script>
+</body>
+</html>

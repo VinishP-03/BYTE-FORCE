@@ -1,0 +1,7 @@
+flask
+pymupdf
+faiss-cpu
+numpy
+sentence-transformers
+python-dotenv
+ibm-watson-machine-learning

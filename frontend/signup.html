@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - StudyMate</title>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        /* W3Schools inspired design */
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f1f1f1;
+            color: #000000;
+            line-height: 1.5;
+        }
+        
+        /* Navigation */
+        .navbar {
+            background: #04AA6D;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.16);
+        }
+        
+        .navbar a {
+            float: left;
+            display: block;
+            color: white;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+            font-size: 15px;
+        }
+        
+        .navbar a:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .navbar .logo {
+            background: #059862;
+            font-weight: bold;
+        }
+        
+        /* Signup Container */
+        .signup-container {
+            max-width: 450px;
+            margin: 30px auto;
+            background: white;
+            border: 1px solid #cccccc;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .signup-header {
+            background: #04AA6D;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 4px 4px 0 0;
+        }
+        
+        .signup-header h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 400;
+        }
+        
+        .signup-form {
+            padding: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #000000;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cccccc;
+            border-radius: 4px;
+            font-size: 16px;
+            font-family: inherit;
+        }
+        
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #04AA6D;
+            box-shadow: 0 0 0 2px rgba(4, 170, 109, 0.2);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .btn {
+            background: #04AA6D;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            border-radius: 4px;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+        
+        .btn:hover {
+            background: #059862;
+        }
+        
+        .btn-google {
+            background: #db4437;
+            margin-bottom: 20px;
+        }
+        
+        .btn-google:hover {
+            background: #c23321;
+        }
+        
+        .divider {
+            text-align: center;
+            margin: 20px 0;
+            position: relative;
+            color: #757575;
+        }
+        
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #cccccc;
+        }
+        
+        .divider span {
+            background: white;
+            padding: 0 15px;
+        }
+        
+        .form-links {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .form-links a {
+            color: #04AA6D;
+            text-decoration: none;
+        }
+        
+        .form-links a:hover {
+            text-decoration: underline;
+        }
+        
+        .alert {
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            display: none;
+        }
+        
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .password-strength {
+            margin-top: 5px;
+            font-size: 12px;
+        }
+        
+        .strength-weak { color: #f44336; }
+        .strength-medium { color: #FF9800; }
+        .strength-strong { color: #4CAF50; }
+        
+        .terms-checkbox {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+        
+        .terms-checkbox input {
+            width: auto;
+            margin-right: 10px;
+            margin-top: 3px;
+        }
+        
+        .terms-checkbox label {
+            margin-bottom: 0;
+            font-weight: normal;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .signup-container {
+                margin: 20px;
+                max-width: none;
+            }
+            
+            .navbar a {
+                float: none;
+                display: block;
+                text-align: left;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Loading spinner */
+        .spinner {
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #04AA6D;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            margin-right: 10px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <div class="navbar">
+        <a href="/" class="logo">
+            <i class="fas fa-graduation-cap"></i> StudyMate
+        </a>
+        <a href="/">Home</a>
+        <a href="features.html">Features</a>
+        <a href="#tutorials">Tutorials</a>
+        <a href="#references">References</a>
+        <a href="login.html" style="float: right;">Login</a>
+    </div>
+
+    <!-- Signup Container -->
+    <div class="signup-container">
+        <div class="signup-header">
+            <h1><i class="fas fa-user-plus"></i> Join StudyMate</h1>
+            <p style="margin: 10px 0 0 0; opacity: 0.9;">Start your AI-powered learning journey today</p>
+        </div>
+        
+        <div class="signup-form">
+            <!-- Alert Messages -->
+            <div id="alertMessage" class="alert"></div>
+            
+            <!-- Google Signup -->
+            <button class="btn btn-google" onclick="signupWithGoogle()">
+                <i class="fab fa-google"></i> Continue with Google
+            </button>
+            
+            <div class="divider">
+                <span>or</span>
+            </div>
+            
+            <!-- Signup Form -->
+            <form id="signupForm" onsubmit="handleSignup(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" name="firstName" required placeholder="John">
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" name="lastName" required placeholder="Doe">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="john.doe@example.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required placeholder="Create a strong password" oninput="checkPasswordStrength()">
+                    <div id="passwordStrength" class="password-strength"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required placeholder="Confirm your password" oninput="checkPasswordMatch()">
+                    <div id="passwordMatch" class="password-strength"></div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="role">I am a</label>
+                        <select id="role" name="role" required>
+                            <option value="">Select your role</option>
+                            <option value="student">Student</option>
+                            <option value="teacher">Teacher</option>
+                            <option value="professional">Professional</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="institution">Institution (Optional)</label>
+                        <input type="text" id="institution" name="institution" placeholder="Your school/company">
+                    </div>
+                </div>
+                
+                <div class="terms-checkbox">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms">
+                        I agree to the <a href="#" onclick="showTerms()">Terms of Service</a> and 
+                        <a href="#" onclick="showPrivacy()">Privacy Policy</a>. I also agree to receive 
+                        educational updates and newsletters from StudyMate.
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn" id="signupBtn">
+                    <span id="signupText">Create Account</span>
+                    <span id="signupSpinner" class="hidden"><span class="spinner"></span>Creating account...</span>
+                </button>
+            </form>
+            
+            <div class="form-links">
+                <p>Already have an account? <a href="login.html">Login here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- W3Schools style Footer -->
+    <footer class="footer" style="background: #282A35; color: white; padding: 40px 20px; margin-top: 50px;">
+        <div style="max-width: 1200px; margin: 0 auto; text-align: center;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-bottom: 30px; text-align: left;">
+                <!-- About Section -->
+                <div>
+                    <h3 style="color: white; margin-bottom: 15px; font-size: 1.2rem;">StudyMate</h3>
+                    <p style="color: #cccccc; line-height: 1.6; margin-bottom: 15px;">
+                        Your AI-powered learning companion. Transform your study experience with intelligent PDF analysis,
+                        interactive quizzes, and personalized learning paths.
+                    </p>
+                    <div style="display: flex; gap: 10px;">
+                        <a href="#" style="color: #04AA6D; font-size: 1.2rem; text-decoration: none;"><i class="fab fa-facebook"></i></a>
+                        <a href="#" style="color: #04AA6D; font-size: 1.2rem; text-decoration: none;"><i class="fab fa-twitter"></i></a>
+                        <a href="#" style="color: #04AA6D; font-size: 1.2rem; text-decoration: none;"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" style="color: #04AA6D; font-size: 1.2rem; text-decoration: none;"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 style="color: white; margin-bottom: 15px; font-size: 1.2rem;">Quick Links</h3>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 8px;"><a href="/" style="color: #cccccc; text-decoration: none;">Home</a></li>
+                        <li style="margin-bottom: 8px;"><a href="features.html" style="color: #cccccc; text-decoration: none;">Features</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#tutorials" style="color: #cccccc; text-decoration: none;">Tutorials</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#references" style="color: #cccccc; text-decoration: none;">References</a></li>
+                        <li style="margin-bottom: 8px;"><a href="community.html" style="color: #cccccc; text-decoration: none;">Community</a></li>
+                        <li style="margin-bottom: 8px;"><a href="contact.html" style="color: #cccccc; text-decoration: none;">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h3 style="color: white; margin-bottom: 15px; font-size: 1.2rem;">Contact Us</h3>
+                    <div style="color: #cccccc; line-height: 1.8;">
+                        <p style="margin-bottom: 10px;">
+                            <i class="fas fa-envelope" style="color: #04AA6D; margin-right: 8px;"></i>
+                            <a href="mailto:vinishp0347@gmail.com" style="color: #cccccc; text-decoration: none;">vinishp0347@gmail.com</a>
+                        </p>
+                        <p style="margin-bottom: 10px;">
+                            <i class="fas fa-phone" style="color: #04AA6D; margin-right: 8px;"></i>
+                            <a href="tel:+919751172686" style="color: #cccccc; text-decoration: none;">+91 9751172686</a>
+                        </p>
+                        <p style="margin-bottom: 15px;">
+                            <i class="fas fa-clock" style="color: #04AA6D; margin-right: 8px;"></i>
+                            24/7 AI Support Available
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div style="border-top: 1px solid #444; padding-top: 20px; text-align: center;">
+                <p style="color: #cccccc; margin: 0;">
+                    &copy; 2024 StudyMate. All rights reserved. Made with ❤️ by
+                    <span style="color: #04AA6D; font-weight: 600;">Vinish, Sarmithaa & Sai Krishnan</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Handle signup form submission
+        async function handleSignup(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const data = Object.fromEntries(formData);
+            
+            // Validate passwords match
+            if (data.password !== data.confirmPassword) {
+                showAlert('Passwords do not match!', 'error');
+                return;
+            }
+            
+            // Check password strength
+            if (getPasswordStrength(data.password) < 2) {
+                showAlert('Please choose a stronger password!', 'error');
+                return;
+            }
+            
+            // Show loading state
+            showLoading(true);
+            hideAlert();
+            
+            try {
+                const response = await fetch('/api/auth/signup', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    showAlert('Account created successfully! Please check your email for verification.', 'success');
+                    
+                    // Clear form
+                    document.getElementById('signupForm').reset();
+                    
+                    // Redirect to login after delay
+                    setTimeout(() => {
+                        window.location.href = '/login.html';
+                    }, 3000);
+                } else {
+                    showAlert(result.message || 'Signup failed. Please try again.', 'error');
+                }
+            } catch (error) {
+                console.error('Signup error:', error);
+                showAlert('Network error. Please check your connection and try again.', 'error');
+            } finally {
+                showLoading(false);
+            }
+        }
+        
+        // Password strength checker
+        function checkPasswordStrength() {
+            const password = document.getElementById('password').value;
+            const strengthDiv = document.getElementById('passwordStrength');
+            const strength = getPasswordStrength(password);
+            
+            if (password.length === 0) {
+                strengthDiv.textContent = '';
+                return;
+            }
+            
+            switch (strength) {
+                case 0:
+                case 1:
+                    strengthDiv.textContent = 'Weak password';
+                    strengthDiv.className = 'password-strength strength-weak';
+                    break;
+                case 2:
+                    strengthDiv.textContent = 'Medium password';
+                    strengthDiv.className = 'password-strength strength-medium';
+                    break;
+                case 3:
+                case 4:
+                    strengthDiv.textContent = 'Strong password';
+                    strengthDiv.className = 'password-strength strength-strong';
+                    break;
+            }
+        }
+        
+        function getPasswordStrength(password) {
+            let strength = 0;
+            if (password.length >= 8) strength++;
+            if (/[a-z]/.test(password)) strength++;
+            if (/[A-Z]/.test(password)) strength++;
+            if (/[0-9]/.test(password)) strength++;
+            if (/[^A-Za-z0-9]/.test(password)) strength++;
+            return strength;
+        }
+        
+        // Password match checker
+        function checkPasswordMatch() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const matchDiv = document.getElementById('passwordMatch');
+            
+            if (confirmPassword.length === 0) {
+                matchDiv.textContent = '';
+                return;
+            }
+            
+            if (password === confirmPassword) {
+                matchDiv.textContent = 'Passwords match';
+                matchDiv.className = 'password-strength strength-strong';
+            } else {
+                matchDiv.textContent = 'Passwords do not match';
+                matchDiv.className = 'password-strength strength-weak';
+            }
+        }
+        
+        // Google signup
+        function signupWithGoogle() {
+            showAlert('Google signup integration coming soon! For now, use the form below.', 'error');
+        }
+        
+        // Terms and Privacy
+        function showTerms() {
+            alert('Terms of Service:\n\n1. Use StudyMate responsibly for educational purposes\n2. Respect other users and maintain a positive learning environment\n3. Do not share inappropriate content\n4. Your account is personal and should not be shared\n\nFull terms available on our website.');
+        }
+        
+        function showPrivacy() {
+            alert('Privacy Policy:\n\n1. We protect your personal information\n2. Your study data is encrypted and secure\n3. We do not sell your information to third parties\n4. You can delete your account and data anytime\n\nFull privacy policy available on our website.');
+        }
+        
+        // Utility functions
+        function showLoading(show) {
+            const signupText = document.getElementById('signupText');
+            const signupSpinner = document.getElementById('signupSpinner');
+            const signupBtn = document.getElementById('signupBtn');
+            
+            if (show) {
+                signupText.classList.add('hidden');
+                signupSpinner.classList.remove('hidden');
+                signupBtn.disabled = true;
+            } else {
+                signupText.classList.remove('hidden');
+                signupSpinner.classList.add('hidden');
+                signupBtn.disabled = false;
+            }
+        }
+        
+        function showAlert(message, type) {
+            const alert = document.getElementById('alertMessage');
+            alert.textContent = message;
+            alert.className = `alert alert-${type}`;
+            alert.style.display = 'block';
+        }
+        
+        function hideAlert() {
+            const alert = document.getElementById('alertMessage');
+            alert.style.display = 'none';
+        }
+        
+        // Check if user is already logged in
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = localStorage.getItem('studymate_user');
+            if (user) {
+                showAlert('You are already logged in. Redirecting...', 'success');
+                setTimeout(() => {
+                    window.location.href = '/features.html';
+                }, 2000);
+            }
+        });
+    </script>
+</body>
+</html>
